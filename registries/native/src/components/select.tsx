@@ -1,6 +1,5 @@
 import type { GestureResponderEvent } from 'react-native'
 
-import { cn } from '@tiesen/lib/utils'
 import { CheckIcon, ChevronDownIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { ScrollView, View } from 'react-native'
@@ -11,11 +10,12 @@ import {
   BottomSheetHeader,
   BottomSheetTitle,
   BottomSheetTrigger,
-} from '@/components/bottom-sheet'
-import { Button } from '@/components/button'
-import { Icon } from '@/components/icon'
-import { Separator } from '@/components/separator'
-import { Typography } from '@/components/typography'
+} from '@/components/ui/bottom-sheet'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
+import { Separator } from '@/components/ui/separator'
+import { Typography } from '@/components/ui/typography'
+import { cn } from '@/lib/utils'
 
 type SelectType = 'single' | 'multiple'
 

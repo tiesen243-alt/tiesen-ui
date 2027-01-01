@@ -12,16 +12,17 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "@base-ui/react": "catalog:",
     "@tiesen/lib": "workspace:",
     "@tiesen/native": "workspace:",
     "@tiesen/ui": "workspace:",
     "fumadocs-core": "^17.0.9",
     "fumadocs-mdx": "^16.1.7",
     "fumadocs-ui": "^17.0.9",
+    "lucide-react": "catalog:",
     "next": "^16.5.3",
     "react": "catalog:react",
-    "react-dom": "catalog:react"
+    "react-dom": "catalog:react",
+    "shadcn": "catalog:dev"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "catalog:tailwind",
@@ -29,7 +30,6 @@
     "@types/node": "catalog:dev",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "shadcn": "catalog:dev",
     "tailwindcss": "catalog:tailwind",
     "typescript": "catalog:dev"
   },

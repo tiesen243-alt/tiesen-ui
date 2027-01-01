@@ -1,6 +1,7 @@
 import type { Metadata as NextMetadata } from 'next'
 
 import manifest from '@public/manifest.json' with { type: 'json' }
+import { getBaseUrl } from '@tiesen/lib'
 
 export interface Metadata extends NextMetadata {
   title?: string
@@ -48,12 +49,4 @@ export function createMetadata(override: Metadata = {}): Metadata {
     other: { 'dmca-site-verification': 'OWtVUlcrSVcreXYvOHpqcytheE0xQT090' },
     alternates: { canonical: url, ...override.alternates },
   }
-}
-
-export function getBaseUrl() {
-  if (typeof window !== 'undefined') return window.location.origin
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
-  return `http://localhost:${process.env.PORT ?? 3000}`
 }

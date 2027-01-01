@@ -1,7 +1,8 @@
 import type { VariantProps } from 'cva'
 
-import { cn } from '@tiesen/lib/utils'
 import { cva } from 'cva'
+
+import { cn } from '@/lib/utils'
 
 const typographyVariants = cva({
   base: 'text-base font-normal',

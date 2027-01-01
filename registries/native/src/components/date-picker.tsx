@@ -1,15 +1,3 @@
-import type { DateRange } from '@tiesen/lib/date-fns'
-
-import {
-  addMonths,
-  formatDate,
-  formatTime,
-  isAfterDay,
-  isBetweenDays,
-  isBeforeDay,
-  isSameDay,
-} from '@tiesen/lib/date-fns'
-import { cn } from '@tiesen/lib/utils'
 import {
   CalendarIcon,
   ChevronLeftIcon,
@@ -21,6 +9,8 @@ import {
 import * as React from 'react'
 import { View } from 'react-native'
 
+import type { DateRange } from '@/lib/date-fns'
+
 import {
   BottomSheet,
   BottomSheetContent,
@@ -28,10 +18,20 @@ import {
   BottomSheetHeader,
   BottomSheetTitle,
   BottomSheetTrigger,
-} from '@/components/bottom-sheet'
-import { Button } from '@/components/button'
-import { Icon } from '@/components/icon'
-import { Typography } from '@/components/typography'
+} from '@/components/ui/bottom-sheet'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
+import { Typography } from '@/components/ui/typography'
+import {
+  addMonths,
+  formatDate,
+  formatTime,
+  isAfterDay,
+  isBetweenDays,
+  isBeforeDay,
+  isSameDay,
+} from '@/lib/date-fns'
+import { cn } from '@/lib/utils'
 
 type DatePickerValue = Date | DateRange | undefined
 type DatePickerMode = 'date' | 'time' | 'datetime' | 'date-range'

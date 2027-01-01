@@ -1,13 +1,13 @@
 import type { LucideIcon } from 'lucide-react-native'
 
-import { cn } from '@tiesen/lib/utils'
 import { PlusIcon, XIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 
-import { Fab } from '@/components/fab'
-import { Icon } from '@/components/icon'
-import { Typography } from '@/components/typography'
+import { Fab } from '@/components/ui/fab'
+import { Icon } from '@/components/ui/icon'
+import { Typography } from '@/components/ui/typography'
+import { cn } from '@/lib/utils'
 
 interface FabMenuContextValue {
   open: boolean
@@ -20,7 +20,7 @@ function useFabMenu() {
   const context = React.use(FabMenuContext)
   if (!context)
     throw new Error(
-      'useFabMenu compound components must be used inside FabMenu'
+      'useFabMenu compound components/ui must be used inside FabMenu'
     )
   return context
 }

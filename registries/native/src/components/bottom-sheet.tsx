@@ -1,5 +1,3 @@
-// oxlint-disable react/set-state-in-effect react/refs
-import { cn } from '@tiesen/lib/utils'
 import * as React from 'react'
 import {
   Animated,
@@ -13,8 +11,11 @@ import {
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { Button } from '@/components/button'
-import { Typography, TypographyContext } from '@/components/typography'
+import { Button } from '@/components/ui/button'
+import { Typography, TypographyContext } from '@/components/ui/typography'
+
+// oxlint-disable react/set-state-in-effect react/refs
+import { cn } from '@/lib/utils'
 
 interface BottomSheetContextValue {
   onOpenChange: (open: boolean) => void

@@ -16,6 +16,14 @@ const nextConfig = {
     },
   },
 
+  images: {
+    localPatterns: [
+      {
+        pathname: '/api/og',
+      },
+    ],
+  },
+
   agentRules: false,
   experimental: { agentUpgrade: false },
 } satisfies NextConfig

@@ -3,7 +3,8 @@
   "compilerOptions": {
     "jsx": "react-native",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/components/ui/*": ["./src/components/*"],
+      "@/lib/*": ["./src/lib/*"]
     }
   },
   "include": ["src"]

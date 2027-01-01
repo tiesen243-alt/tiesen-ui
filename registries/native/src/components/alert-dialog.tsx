@@ -1,9 +1,9 @@
-import { cn } from '@tiesen/lib/utils'
 import * as React from 'react'
 import { Modal, View } from 'react-native'
 
-import { Button } from '@/components/button'
-import { Typography, TypographyContext } from '@/components/typography'
+import { Button } from '@/components/ui/button'
+import { Typography, TypographyContext } from '@/components/ui/typography'
+import { cn } from '@/lib/utils'
 
 interface AlertDialogContextValue {
   open: boolean

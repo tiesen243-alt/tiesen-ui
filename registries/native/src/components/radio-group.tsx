@@ -1,8 +1,8 @@
-import { cn } from '@tiesen/lib/utils'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 
-import { Typography } from '@/components/typography'
+import { Typography } from '@/components/ui/typography'
+import { cn } from '@/lib/utils'
 
 interface RadioGroupContextValue {
   value?: string

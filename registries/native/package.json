@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./registry": "./src/index.ts",
+    "./registry": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "default": "./dist/components/*.mjs"

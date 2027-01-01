@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["build:shadcn"],
+      "dependsOn": ["build:shadcn", "^build"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",

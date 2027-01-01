@@ -1,6 +1,7 @@
-import '@/app/globals.css'
+import '@/globals.css'
 
 import { cn } from '@tiesen/lib/utils'
+import { ToastProvider } from '@tiesen/ui/components/toast'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
@@ -19,7 +20,9 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
-        <RootProvider>{children}</RootProvider>
+        <RootProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </RootProvider>
       </body>
     </html>
   )

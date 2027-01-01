@@ -31,8 +31,8 @@ export default ({ config }: ConfigContext) =>
       package: `com.${name}.mobile`,
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
-        backgroundColor: '#DBE4FF',
         monochromeImage: './assets/adaptive-icon-monochrome.png',
+        backgroundColor: '#FFFFFF',
       },
       predictiveBackGestureEnabled: true,
     },
@@ -51,11 +51,11 @@ export default ({ config }: ConfigContext) =>
       'expo-router',
       'expo-secure-store',
       ExpoSplashScreen({
-        backgroundColor: '#DBE4FF',
+        backgroundColor: '#FFFFFF',
         image: './assets/icon-light.png',
         imageWidth: 80,
         dark: {
-          backgroundColor: '#0D1633',
+          backgroundColor: '#000000',
           image: './assets/icon-dark.png',
         },
       }),

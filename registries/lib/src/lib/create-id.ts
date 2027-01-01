@@ -9,11 +9,11 @@ const globalForCrypto = globalThis as typeof globalThis & {
 const createRandom = () => {
   if (
     typeof globalForCrypto !== 'undefined' &&
-    typeof globalForCrypto.crypto?.getRandomValues === 'function'
+    typeof globalForCrypto.crypto.getRandomValues === 'function'
   ) {
     return () => {
       const buffer = new Uint32Array(1)
-      globalForCrypto.crypto?.getRandomValues(buffer)
+      globalForCrypto.crypto.getRandomValues(buffer)
       return (buffer.at(0) ?? 0) / 0x1_00_00_00_00
     }
   }

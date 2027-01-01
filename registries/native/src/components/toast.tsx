@@ -1,7 +1,6 @@
 import type { VariantProps } from 'cva'
 import type { LucideIcon } from 'lucide-react-native'
 
-import { cn } from '@tiesen/lib/utils'
 import { cva } from 'cva'
 import {
   CircleCheckIcon,
@@ -19,9 +18,10 @@ import {
   View,
 } from 'react-native'
 
-import { Icon } from '@/components/icon'
-import { Portal } from '@/components/portal'
-import { Typography, TypographyContext } from '@/components/typography'
+import { Icon } from '@/components/ui/icon'
+import { Portal } from '@/components/ui/portal'
+import { Typography, TypographyContext } from '@/components/ui/typography'
+import { cn } from '@/lib/utils'
 
 type ToastType = 'default' | 'info' | 'warning' | 'success' | 'error'
 
@@ -165,7 +165,7 @@ const icons: Partial<Record<ToastVariant, LucideIcon>> = {
   warning: CircleExclamationPointIcon,
   success: CircleCheckIcon,
   error: CircleXIcon,
-}
+} as const
 
 const springConfig = {
   damping: 18,
@@ -290,7 +290,7 @@ function ToastItem({
       <TypographyContext value={toastVariants({ variant: item.type })}>
         {icon && <Icon as={icon} data-slot='toast-item-icon' />}
 
-        <View data-slot='toast-item-content' className='min-w-0 flex-1'>
+        <View data-slot='toast-item-content' className='min-w-0 flex-1 gap-1'>
           <Typography data-slot='toast-item-title' variant='labelLarge'>
             {item.title}
           </Typography>
@@ -299,7 +299,7 @@ function ToastItem({
             <Typography
               data-slot='toast-item-description'
               variant='labelSmall'
-              className='mt-1 text-muted-foreground dark:text-muted-foreground'
+              className='text-muted-foreground dark:text-muted-foreground'
             >
               {item.description}
             </Typography>

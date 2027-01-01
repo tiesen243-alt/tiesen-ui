@@ -2,11 +2,11 @@ import type { VariantProps } from 'cva'
 import type { LucideIcon } from 'lucide-react-native'
 import type React from 'react'
 
-import { cn } from '@tiesen/lib/utils'
 import { cva } from 'cva'
 import { TouchableOpacity } from 'react-native'
 
-import { Icon } from '@/components/icon'
+import { Icon } from '@/components/ui/icon'
+import { cn } from '@/lib/utils'
 
 const fabVariants = cva({
   base: 'items-center justify-center shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50',
