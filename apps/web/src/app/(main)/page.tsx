@@ -1,36 +1,39 @@
-import { Typography } from '@tiesen/ui/components/typography'
 import { HomeLayout } from 'fumadocs-ui/layouts/home'
+
+import { HeroSection } from './_components/hero-section'
+import { PrinciplesSection } from './_components/principles-section'
+import { QuickstartSection } from './_components/quickstart-section'
+import { RegistrySection } from './_components/registry-section'
+import { SiteFooter } from './_components/site-footer'
 
 import { createMetadata } from '@/lib/create-metadata'
 import { baseOptions } from '@/lib/shared'
 
 export const metadata = createMetadata({
+  title: 'Source-first components for web and mobile',
+  description:
+    'A source-first registry of React, React Native, and TypeScript building blocks. Install what you need, own the code, and make it yours.',
+  keywords: [
+    'React components',
+    'React Native',
+    'shadcn registry',
+    'TypeScript utilities',
+  ],
   openGraph: {
-    images: '/api/og',
+    images: '/api/og?title=Build%20with%20the%20source.%20Make%20it%20yours.',
   },
 })
 
 export default function HomePage() {
   return (
     <HomeLayout {...baseOptions()}>
-      <main className='container py-4'>
-        <Typography>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque
-          porttitor quis velit malesuada volutpat. Nulla ultricies dolor rutrum,
-          facilisis sapien nec, consequat neque. Donec vel ullamcorper augue,
-          vel bibendum libero. Nunc eleifend, erat eget hendrerit posuere, mi
-          dolor posuere ligula, in dignissim nibh magna eget enim. Quisque eu
-          convallis nulla, sit amet commodo velit. Nulla ut ligula mi. Nam quis
-          dui mollis, eleifend lorem in, gravida neque. Praesent venenatis,
-          ligula tincidunt dictum vulputate, purus tellus tristique nisi, vitae
-          consectetur sem metus id orci. Ut placerat arcu id dolor interdum
-          consequat. Aenean condimentum cursus eros, eleifend mollis ligula
-          convallis ut. Ut feugiat vehicula sodales. Integer ut lectus a justo
-          malesuada bibendum. Vivamus fringilla blandit neque eget volutpat.
-          Nullam aliquet nisl vel tellus vulputate vestibulum. Pellentesque
-          volutpat odio vel justo iaculis, in varius nisl auctor.
-        </Typography>
+      <main>
+        <HeroSection />
+        <RegistrySection />
+        <PrinciplesSection />
+        <QuickstartSection />
       </main>
+      <SiteFooter />
     </HomeLayout>
   )
 }
