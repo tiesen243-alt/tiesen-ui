@@ -29,17 +29,17 @@ Replace `{name}` with the registry you want to register: `ui`, `native`, or `lib
 
 After registering the registry, install an item by its registry name:
 
-<PackageCommand cmd='shadcn add @tiesen/{item}' />
+<PackageCommand cmd='shadcn add @tiesen/{name}' />
 
-Replace `{item}` with the exact item name shown on its documentation page. For example, use `ui-toast` for the web Toast component, `native-button` for the React Native Button, or `lib-create-id` for the Create ID utility.
+Replace `{name}` with the exact item name shown on its documentation page. For example, use `ui-toast` for the web Toast component, `native-button` for the React Native Button, or `lib-create-id` for the Create ID utility.
 
 ### Install without registering the registry
 
 You can skip the registry alias and install an item directly from its JSON URL:
 
-<PackageCommand cmd='shadcn add https://ui.tiesen.id.vn/r/{item}.json' />
+<PackageCommand cmd='shadcn add https://ui.tiesen.id.vn/r/{name}.json' />
 
-Replace `{item}` with the same item name used in the documentation. The direct URL form does not require adding `@tiesen` to `components.json`.
+Replace `{name}` with the same item name used in the documentation. The direct URL form does not require adding `@tiesen` to `components.json`.
 
 The CLI resolves registry dependencies declared by an item and prompts before overwriting files when applicable. Check the generated files and adjust their import paths or aliases if your project uses a different folder layout.
 
