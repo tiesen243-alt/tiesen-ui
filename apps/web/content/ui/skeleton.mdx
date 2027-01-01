@@ -23,9 +23,33 @@ The `Skeleton` component represents content that is loading. Use it to preserve 
 
 ### Manual
 
+<Steps>
+<Step>
+
+The shimmer animation requires a custom CSS keyframe. Add the following definition to your global CSS file:
+
+```css
+@theme inline {
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+```
+
+</Step>
+
+<Step>
+
 Copy and paste the following code into your project.
 
 <ComponentSource comp='ui-skeleton' />
+</Step>
+</Steps>
 
 ## Usage
 
@@ -49,9 +73,9 @@ Use `className` to control dimensions. The `text` variant is useful for inline t
 
 ## API References
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `variant` | `'text' \| 'circular' \| 'rectangular'` | Placeholder shape. Defaults to `rectangular`. |
-| `animation` | `'pulse' \| 'shimmer' \| 'solid'` | Loading treatment. Defaults to `shimmer`. |
-| `className` | `string` | Additional Tailwind CSS classes, commonly used to set width and height. |
-| Other props | `React.HTMLAttributes<HTMLDivElement>` | Standard HTML attributes forwarded to the rendered element. |
+| Prop        | Type                                    | Description                                                             |
+| ----------- | --------------------------------------- | ----------------------------------------------------------------------- |
+| `variant`   | `'text' \| 'circular' \| 'rectangular'` | Placeholder shape. Defaults to `rectangular`.                           |
+| `animation` | `'pulse' \| 'shimmer' \| 'solid'`       | Loading treatment. Defaults to `shimmer`.                               |
+| `className` | `string`                                | Additional Tailwind CSS classes, commonly used to set width and height. |
+| Other props | `React.HTMLAttributes<HTMLDivElement>`  | Standard HTML attributes forwarded to the rendered element.             |
