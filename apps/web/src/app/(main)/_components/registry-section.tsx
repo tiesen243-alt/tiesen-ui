@@ -1,10 +1,5 @@
+import { ArrowUpRight, Braces, Layers3, Smartphone } from 'lucide-react'
 import Link from 'next/link'
-import {
-  ArrowUpRight,
-  Braces,
-  Layers3,
-  Smartphone,
-} from 'lucide-react'
 
 const registries = [
   {
@@ -45,11 +40,7 @@ const registries = [
   },
 ]
 
-function RegistryCard({
-  registry,
-}: {
-  registry: (typeof registries)[number]
-}) {
+function RegistryCard({ registry }: { registry: (typeof registries)[number] }) {
   const Icon = registry.icon
 
   return (
@@ -61,7 +52,9 @@ function RegistryCard({
         className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b ${registry.accent} opacity-80`}
       />
       <div className='relative flex items-start justify-between'>
-        <div className={`flex size-11 items-center justify-center rounded-xl ${registry.iconClass}`}>
+        <div
+          className={`flex size-11 items-center justify-center rounded-xl ${registry.iconClass}`}
+        >
           <Icon className='size-5' />
         </div>
         <span className='flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition group-hover:border-primary/30 group-hover:bg-primary group-hover:text-primary-foreground'>

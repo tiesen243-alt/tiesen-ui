@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ArrowUpRight, Github } from 'lucide-react'
 
 const footerLinks = [
   { label: 'Documentation', href: '/docs/installation' },
@@ -21,7 +20,10 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label='Footer navigation' className='flex flex-wrap gap-x-5 gap-y-2'>
+        <nav
+          aria-label='Footer navigation'
+          className='flex flex-wrap gap-x-5 gap-y-2'
+        >
           {footerLinks.map((link) => (
             <Link
               key={link.href}
@@ -33,16 +35,16 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <Link
-          href='https://github.com/tiesen243-alt/tiesen-ui'
-          target='_blank'
-          rel='noreferrer'
-          className='inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition hover:text-foreground'
-        >
-          <Github className='size-3.5' />
-          GitHub
-          <ArrowUpRight className='size-3' />
-        </Link>
+        {/* <Link */}
+        {/*   href='https://github.com/tiesen243-alt/tiesen-ui' */}
+        {/*   target='_blank' */}
+        {/*   rel='noreferrer' */}
+        {/*   className='inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition hover:text-foreground' */}
+        {/* > */}
+        {/*   <Github className='size-3.5' /> */}
+        {/*   GitHub */}
+        {/*   <ArrowUpRight className='size-3' /> */}
+        {/* </Link> */}
       </div>
     </footer>
   )

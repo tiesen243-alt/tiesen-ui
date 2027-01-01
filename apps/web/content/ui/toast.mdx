@@ -67,30 +67,30 @@ toast.promise(saveDocument(), {
 
 ### ToastProvider
 
-| Prop | Type | Description |
-| --- | --- | --- |
+| Prop       | Type                                                                                              | Description                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `position` | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | Position of the notification viewport. Defaults to `bottom-right`. |
-| `children` | `ReactNode` | Application subtree rendered inside the provider. |
+| `children` | `ReactNode`                                                                                       | Application subtree rendered inside the provider.                  |
 
 ### toast methods
 
-| Method | Description |
-| --- | --- |
-| `toast.show(title, options?)` | Adds a default toast. |
-| `toast.info(title, options?)` | Adds an informational toast. |
-| `toast.warn(title, options?)` | Adds a warning toast. |
-| `toast.success(title, options?)` | Adds a success toast. |
-| `toast.error(title, options?)` | Adds an error toast. |
+| Method                             | Description                                                |
+| ---------------------------------- | ---------------------------------------------------------- |
+| `toast.show(title, options?)`      | Adds a default toast.                                      |
+| `toast.info(title, options?)`      | Adds an informational toast.                               |
+| `toast.warn(title, options?)`      | Adds a warning toast.                                      |
+| `toast.success(title, options?)`   | Adds a success toast.                                      |
+| `toast.error(title, options?)`     | Adds an error toast.                                       |
 | `toast.promise(promise, messages)` | Updates a notification as the promise resolves or rejects. |
-| `toast.add(options)` | Adds a toast using the underlying Base UI toast manager. |
-| `toast.close(id)` | Closes a toast by its identifier. |
+| `toast.add(options)`               | Adds a toast using the underlying Base UI toast manager.   |
+| `toast.close(id)`                  | Closes a toast by its identifier.                          |
 
 ### Toast options
 
 The options object follows the Base UI toast manager's add options, excluding `title` and `type`. Common fields include:
 
-| Option | Type | Description |
-| --- | --- | --- |
-| `description` | `ReactNode` | Secondary message shown below the title. |
-| `timeout` | `number` | Duration before automatic dismissal, in milliseconds. |
-| `actionProps` | Object | Optional action button configuration, including its label and click handler. |
+| Option        | Type        | Description                                                                  |
+| ------------- | ----------- | ---------------------------------------------------------------------------- |
+| `description` | `ReactNode` | Secondary message shown below the title.                                     |
+| `timeout`     | `number`    | Duration before automatic dismissal, in milliseconds.                        |
+| `actionProps` | Object      | Optional action button configuration, including its label and click handler. |

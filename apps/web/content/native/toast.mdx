@@ -24,14 +24,14 @@ Exports `Toaster` and the `toast` imperative API.
 
 ## API References
 
-| API | Type | Description |
-| --- | --- | --- |
-| `Toaster.position` | `'top' \| 'bottom'` | Notification stack position. Defaults to `bottom`. |
-| `Toaster` | React Native `View` props | Also accepts View props. |
-| `toast.show(title, options?)` | Function | Shows a default notification. |
-| `toast.info / warn / success / error` | Functions | Show a notification with the matching status; `warn` maps to `warning`. |
-| `ToastOptions.type` | `'default' \| 'info' \| 'warning' \| 'success' \| 'error'` | Notification status. |
-| `ToastOptions.description` | `ReactNode` | Optional secondary message. |
-| `ToastOptions.timeout` | `number` | Time before automatic dismissal, in milliseconds. |
-| `toast.dismiss(id)` | Function | Dismisses a notification by its identifier. |
-| `toast.dismissAll()` | Function | Dismisses all notifications in the queue. |
+| API                                   | Type                                                       | Description                                                             |
+| ------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `Toaster.position`                    | `'top' \| 'bottom'`                                        | Notification stack position. Defaults to `bottom`.                      |
+| `Toaster`                             | React Native `View` props                                  | Also accepts View props.                                                |
+| `toast.show(title, options?)`         | Function                                                   | Shows a default notification.                                           |
+| `toast.info / warn / success / error` | Functions                                                  | Show a notification with the matching status; `warn` maps to `warning`. |
+| `ToastOptions.type`                   | `'default' \| 'info' \| 'warning' \| 'success' \| 'error'` | Notification status.                                                    |
+| `ToastOptions.description`            | `ReactNode`                                                | Optional secondary message.                                             |
+| `ToastOptions.timeout`                | `number`                                                   | Time before automatic dismissal, in milliseconds.                       |
+| `toast.dismiss(id)`                   | Function                                                   | Dismisses a notification by its identifier.                             |
+| `toast.dismissAll()`                  | Function                                                   | Dismisses all notifications in the queue.                               |

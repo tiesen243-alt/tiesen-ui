@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
   "name": "Tiesen UI",
   "short_name": "TiesenUI",
-  "description": "",
+  "description": "A source-first component registry for React, React Native, and TypeScript. Explore reusable UI components and utilities, install them with the shadcn CLI, and customize the source directly in your project.",
   "dir": "ltr",
   "lang": "en",
   "icons": [

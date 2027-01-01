@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { ArrowRight, Check, Terminal } from 'lucide-react'
+import Link from 'next/link'
 
 import { PackageCommand } from '@/components/registry'
 
@@ -27,8 +27,8 @@ export function QuickstartSection() {
       <div className='container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         <div className='overflow-hidden rounded-3xl border border-border bg-card shadow-sm'>
           <div className='grid lg:grid-cols-[0.9fr_1.1fr]'>
-            <div className='relative overflow-hidden border-b border-border bg-muted/35 p-7 sm:p-10 lg:border-b-0 lg:border-r'>
-              <div className='pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/10 blur-3xl' />
+            <div className='relative overflow-hidden border-b border-border bg-muted/35 p-7 sm:p-10 lg:border-r lg:border-b-0'>
+              <div className='pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/10 blur-3xl' />
               <div className='relative'>
                 <div className='flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm'>
                   <Terminal className='size-5' />
@@ -56,12 +56,14 @@ export function QuickstartSection() {
             <div className='p-7 sm:p-10'>
               <div className='mb-7 flex items-center justify-between gap-3'>
                 <div>
-                  <p className='text-sm font-semibold'>Get started in three steps</p>
+                  <p className='text-sm font-semibold'>
+                    Get started in three steps
+                  </p>
                   <p className='mt-1 text-xs text-muted-foreground'>
                     One-time setup, then install by item name.
                   </p>
                 </div>
-                <span className='rounded-full border border-border bg-muted/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
+                <span className='rounded-full border border-border bg-muted/50 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase'>
                   shadcn CLI
                 </span>
               </div>

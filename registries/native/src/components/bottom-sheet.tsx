@@ -13,8 +13,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Button } from '@/components/ui/button'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-
-// oxlint-disable react/set-state-in-effect react/refs
 import { cn } from '@/lib/utils'
 
 interface BottomSheetContextValue {
@@ -151,6 +149,7 @@ function BottomSheetContent({
   React.useEffect(() => {
     if (open) {
       renderedRef.current = true
+      // oxlint-disable-next-line react/set-state-in-effect
       setRendered(true)
 
       animatedHeight.setValue(0)
@@ -238,6 +237,7 @@ function BottomSheetContent({
 
   const panResponder = React.useMemo(
     () =>
+      // oxlint-disable-next-line react/refs
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 4,
 

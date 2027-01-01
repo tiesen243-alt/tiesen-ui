@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock'
 import {
   ArrowDown,
   ArrowRight,
@@ -7,13 +7,14 @@ import {
   Code2,
   Sparkles,
 } from 'lucide-react'
+import Link from 'next/link'
 
 function CodePreview() {
   return (
-    <div className='relative mx-auto w-full max-w-[620px]'>
+    <div className='relative mx-auto w-full max-w-155'>
       <div className='absolute -inset-5 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(63,94,194,0.20),transparent_68%)] blur-2xl' />
 
-      <div className='absolute -right-3 -top-5 z-20 hidden items-center gap-2 rounded-full border border-border/80 bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex'>
+      <div className='absolute -top-5 -right-3 z-20 hidden items-center gap-2 rounded-full border border-border/80 bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex'>
         <span className='size-2 rounded-full bg-emerald-500' />
         Type-safe by design
       </div>
@@ -35,27 +36,28 @@ function CodePreview() {
         </div>
 
         <div className='grid grid-cols-[34px_minmax(0,1fr)] gap-x-3 px-4 py-5 font-mono text-[11px] leading-6 sm:px-6 sm:text-xs'>
-          <div className='select-none text-right text-slate-600'>
-            {Array.from({ length: 9 }, (_, i) => (
+          <div className='text-right text-slate-600 select-none'>
+            {Array.from({ length: 7 }, (_, i) => (
               <div key={i}>{i + 1}</div>
             ))}
           </div>
-          <div className='overflow-hidden whitespace-nowrap text-slate-300'>
-            <div><span className='text-violet-300'>import</span> {'{'} <span className='text-sky-300'>ToastProvider</span> {'}'} <span className='text-violet-300'>from</span> <span className='text-emerald-300'>'@/components/ui/toast'</span></div>
-            <div />
-            <div><span className='text-violet-300'>export function</span> <span className='text-amber-200'>App</span>() {'{'}</div>
-            <div className='pl-4'><span className='text-violet-300'>return</span> (</div>
-            <div className='pl-8 text-sky-200'>&lt;ToastProvider position=<span className='text-emerald-300'>'bottom-right'</span>&gt;</div>
-            <div className='pl-12 text-slate-400'>{'{'}children{'}'}</div>
-            <div className='pl-8 text-sky-200'>&lt;/ToastProvider&gt;</div>
-            <div className='pl-4'>)</div>
-            <div>{'}'}</div>
-          </div>
+
+          <DynamicCodeBlock
+            lang='ts'
+            code={`import { ToastProvider } from '@/components/ui/toast'
+export function App() {
+  return (
+    <ToastProvider position='bottom-right'>
+      {children}
+    </ToastProvider>
+  )
+}`}
+          />
         </div>
 
         <div className='border-t border-white/10 bg-[#171a22] p-4 sm:p-5'>
           <div className='mb-3 flex items-center justify-between'>
-            <span className='text-[11px] font-medium uppercase tracking-[0.16em] text-slate-500'>
+            <span className='text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase'>
               Component preview
             </span>
             <span className='rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] font-medium text-emerald-300'>
@@ -69,7 +71,9 @@ function CodePreview() {
                 <Check className='size-4' />
               </div>
               <div className='min-w-0 flex-1'>
-                <p className='text-sm font-semibold text-white'>Changes saved</p>
+                <p className='text-sm font-semibold text-white'>
+                  Changes saved
+                </p>
                 <p className='mt-1 text-xs leading-5 text-slate-400'>
                   Your component is ready to use in the project.
                 </p>
@@ -94,7 +98,7 @@ export function HeroSection() {
   return (
     <section className='relative isolate overflow-hidden border-b border-border/70'>
       <div className='pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_0%,rgba(63,94,194,0.12),transparent_52%)]' />
-      <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]' />
+      <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent_88%)] bg-size-[64px_64px]' />
 
       <div className='container mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-8 lg:py-28'>
         <div className='relative z-10 max-w-2xl'>
@@ -103,14 +107,14 @@ export function HeroSection() {
             SOURCE-FIRST COMPONENT REGISTRY
           </div>
 
-          <h1 className='text-balance text-4xl font-semibold tracking-[-0.055em] sm:text-5xl lg:text-[4.35rem] lg:leading-[1.05]'>
+          <h1 className='text-4xl font-semibold tracking-[-0.055em] text-balance sm:text-5xl lg:text-[4.35rem] lg:leading-[1.05]'>
             Build with the source.
             <span className='mt-1 block text-muted-foreground'>
               Make it yours.
             </span>
           </h1>
 
-          <p className='mt-6 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8'>
+          <p className='mt-6 max-w-xl text-base leading-7 text-pretty text-muted-foreground sm:text-lg sm:leading-8'>
             Thoughtful building blocks for React, React Native, and TypeScript.
             Install what you need, own the code, and shape every detail around
             your product.

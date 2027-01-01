@@ -1,9 +1,4 @@
-import {
-  Code2,
-  GitBranch,
-  Layers,
-  SlidersHorizontal,
-} from 'lucide-react'
+import { Code2, GitBranch, Layers, SlidersHorizontal } from 'lucide-react'
 
 const principles = [
   {
@@ -56,7 +51,7 @@ export function PrinciplesSection() {
               <div className='flex size-10 items-center justify-center rounded-xl border border-border bg-background text-primary shadow-sm'>
                 <Icon className='size-[18px]' />
               </div>
-              <p className='mt-5 text-xs font-semibold tabular-nums text-muted-foreground'>
+              <p className='mt-5 text-xs font-semibold text-muted-foreground tabular-nums'>
                 0{index + 1}
               </p>
               <h3 className='mt-1 text-base font-semibold'>{title}</h3>
