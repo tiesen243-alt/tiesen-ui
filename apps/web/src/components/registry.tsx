@@ -1,6 +1,5 @@
 'use client'
 
-import { getBaseUrl } from '@tiesen/lib'
 import { Callout } from 'fumadocs-ui/components/callout'
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock'
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
@@ -56,8 +55,7 @@ function PackageCommand({ cmd }: { cmd: string }) {
 }
 
 function InstallComponent({ comp }: { comp: keyof typeof Index }) {
-  const url = `${getBaseUrl()}/r/${comp}.json`
-  return <PackageCommand cmd={`shadcn add ${url}`} />
+  return <PackageCommand cmd={`shadcn add @tiesen/${comp}`} />
 }
 
 export { ComponentSource, PreviewComponent, PackageCommand, InstallComponent }
