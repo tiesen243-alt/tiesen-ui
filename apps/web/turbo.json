@@ -3,6 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build:registry": {
+      "dependsOn": ["^build"],
       "outputs": ["__registry__/**"]
     },
     "build:shadcn": {
@@ -10,7 +11,7 @@
       "outputs": ["public/r/**"]
     },
     "build": {
-      "dependsOn": ["build:shadcn", "^build"],
+      "dependsOn": ["build:shadcn"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
