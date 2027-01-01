@@ -1,0 +1,35 @@
+---
+title: Alert Dialog
+description: A modal confirmation dialog built from accessible React Native primitives.
+tags: [alert-dialog, native, modal, dialog]
+---
+
+A modal confirmation dialog built from accessible React Native primitives.
+
+## Install
+
+<InstallComponent comp='native-alert-dialog' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-alert-dialog' />
+
+## Usage
+
+Compose the root with a trigger and content. Use the header, title, and description to explain the decision, then place action or close controls in the footer. The root supports controlled and internal state.
+
+Exports `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogAction`, and `AlertDialogClose`.
+
+## API References
+
+| API                                          | Type                      | Description                                                      |
+| -------------------------------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `AlertDialog.open`                           | `boolean`                 | Controls whether the dialog is visible.                          |
+| `AlertDialog.onOpenChange`                   | `(open: boolean) => void` | Called when the dialog requests an open-state change.            |
+| `AlertDialogTrigger`                         | Button props              | Accepts Button props and opens the dialog.                       |
+| `AlertDialogContent`                         | React Native `View` props | Accepts View props and accessibility role and labelled-by props. |
+| `AlertDialogHeader`, `AlertDialogFooter`     | React Native `View` props | Layout containers for the dialog.                                |
+| `AlertDialogTitle`, `AlertDialogDescription` | Typography props          | Accept Typography props for dialog text.                         |
+| `AlertDialogAction`, `AlertDialogClose`      | Button props              | Accept Button props and close the dialog when pressed.           |

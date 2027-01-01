@@ -1,0 +1,33 @@
+---
+title: Card
+description: A content surface with header, title, description, body, and footer sections.
+tags: [card, native, layout, surface]
+---
+
+A content surface with header, title, description, body, and footer sections.
+
+## Install
+
+<InstallComponent comp='native-card' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-card' />
+
+## Usage
+
+Use `Card` as the surface and compose its optional sections to establish content hierarchy. Set `pressable` when the entire card represents an action and provide `onPress` to handle it.
+
+Exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`.
+
+## API References
+
+| API                           | Type                                   | Description                                           |
+| ----------------------------- | -------------------------------------- | ----------------------------------------------------- |
+| `variant`                     | `'elevated' \| 'filled' \| 'outlined'` | Card visual treatment. Defaults to `elevated`.        |
+| `pressable`                   | `boolean`                              | Renders the root as a touchable surface when enabled. |
+| `onPress`                     | `() => void`                           | Press handler used by a pressable card.               |
+| `Header`, `Content`, `Footer` | React Native `View` props              | Card layout sections accept View props.               |
+| `Title`, `Description`        | Typography props                       | Card text sections accept Typography props.           |

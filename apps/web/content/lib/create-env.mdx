@@ -1,0 +1,69 @@
+---
+title: Create Env
+description: Validate shared, server-only, and client-facing environment variables with Standard Schema validators.
+tags: [lib, environment, validation, typescript]
+---
+
+`createEnv` validates an application's environment variables and returns a typed environment object. It separates shared variables, server-only variables, and client-facing variables, and uses a client prefix to prevent server variables from being exposed to browser code.
+
+## Install
+
+<InstallComponent comp='lib-create-env' />
+
+### Manual
+
+<Steps>
+<Step>
+Install the Standard Schema item as well. It is declared as a registry dependency and is normally added automatically by the CLI.
+
+</Step>
+<Step>
+Copy and paste the following code into your project.
+
+<ComponentSource comp='lib-create-env' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Pass Standard Schema V1-compatible validators for each environment variable. The returned object is inferred from the validators' output types.
+
+```ts
+import { createEnv } from '@/lib/create-env'
+
+// Use validators from a library that implements Standard Schema V1.
+const env = createEnv({
+  clientPrefix: 'NEXT_PUBLIC_',
+  shared: {
+    NODE_ENV: stringSchema,
+  },
+  server: {
+    DATABASE_URL: urlSchema,
+  },
+  client: {
+    NEXT_PUBLIC_APP_URL: urlSchema,
+  },
+  runtimeEnv: process.env,
+})
+
+export const { DATABASE_URL, NEXT_PUBLIC_APP_URL } = env
+```
+
+The validator names above represent schemas supplied by your validation library. Keep server credentials in the `server` section and expose only intentionally public values through `client`.
+
+## API References
+
+| Option                   | Type                               | Description                                                                          |
+| ------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------ |
+| `clientPrefix`           | `string`                           | Prefix required for client environment keys.                                         |
+| `shared`                 | `Record<string, StandardSchemaV1>` | Validators applied in both environments.                                             |
+| `server`                 | `Record<string, StandardSchemaV1>` | Validators for server-only variables.                                                |
+| `client`                 | `Record<string, StandardSchemaV1>` | Validators for client-facing variables.                                              |
+| `runtimeEnv`             | `Record<string, unknown>`          | Optional environment object to validate instead of the default runtime environment.  |
+| `isServer`               | `boolean`                          | Explicitly selects server or client validation. Defaults to the runtime environment. |
+| `deriveEnv`              | `(env) => object`                  | Optional function for deriving additional values from the validated result.          |
+| `emptyStringAsUndefined` | `boolean`                          | Treat empty strings as missing values when enabled.                                  |
+| `skipValidation`         | `boolean`                          | Skip validation when enabled. Use carefully because values may then be untrusted.    |
+
+The function returns a typed object containing the validated values and any values produced by the configured derivation function. The module depends on [Standard Schema](/docs/lib/standard-schema).

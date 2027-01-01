@@ -1,0 +1,653 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@tiesen/native/components/accordion'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@tiesen/native/components/alert-dialog'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@tiesen/native/components/avatar'
+import { Badge } from '@tiesen/native/components/badge'
+import {
+  BottomSheet,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetFooter,
+  BottomSheetHeader,
+  BottomSheetTitle,
+} from '@tiesen/native/components/bottom-sheet'
+import { Button } from '@tiesen/native/components/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@tiesen/native/components/card'
+import { Checkbox } from '@tiesen/native/components/checkbox'
+import {
+  DatePicker,
+  DatePickerContent,
+  DatePickerDate,
+  DatePickerTrigger,
+  DatePickerValue,
+} from '@tiesen/native/components/date-picker'
+import {
+  FabMenu,
+  FabMenuContent,
+  FabMenuItem,
+  FabMenuTrigger,
+} from '@tiesen/native/components/fab-menu'
+import { Icon } from '@tiesen/native/components/icon'
+import { Input } from '@tiesen/native/components/input'
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from '@tiesen/native/components/radio-group'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@tiesen/native/components/select'
+import { Separator } from '@tiesen/native/components/separator'
+import { Switch } from '@tiesen/native/components/switch'
+import { toast } from '@tiesen/native/components/toast'
+import { Typography } from '@tiesen/native/components/typography'
+import {
+  BellIcon,
+  CalendarDaysIcon,
+  ChevronRightIcon,
+  CircleHelpIcon,
+  PlusIcon,
+  SearchIcon,
+  SparklesIcon,
+  Trash2Icon,
+} from 'lucide-react-native'
+import * as React from 'react'
+import { ScrollView, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+
+type TaskCategory = 'Design' | 'Development' | 'Planning'
+
+interface Task {
+  id: number
+  title: string
+  description: string
+  category: TaskCategory
+  completed: boolean
+}
+
+const INITIAL_TASKS: Task[] = [
+  {
+    id: 1,
+    title: 'Polish the component showcase',
+    description: 'Review spacing, states, and responsive behavior.',
+    category: 'Design',
+    completed: false,
+  },
+  {
+    id: 2,
+    title: 'Connect the settings flow',
+    description: 'Make the preferences work across the app.',
+    category: 'Development',
+    completed: false,
+  },
+  {
+    id: 3,
+    title: 'Prepare release notes',
+    description: 'Summarize the latest improvements.',
+    category: 'Planning',
+    completed: true,
+  },
+]
+
+const FILTER_OPTIONS = {
+  all: 'All tasks',
+  active: 'In progress',
+  completed: 'Completed',
+}
+
+export default function IndexScreen() {
+  const insets = useSafeAreaInsets()
+  const [tasks, setTasks] = React.useState(INITIAL_TASKS)
+  const [search, setSearch] = React.useState('')
+  const [filter, setFilter] = React.useState('all')
+  const [createOpen, setCreateOpen] = React.useState(false)
+  const [deleteOpen, setDeleteOpen] = React.useState(false)
+  const [taskToDelete, setTaskToDelete] = React.useState<number | null>(null)
+  const [draftTitle, setDraftTitle] = React.useState('')
+  const [draftCategory, setDraftCategory] =
+    React.useState<TaskCategory>('Development')
+  const [draftDueDate, setDraftDueDate] = React.useState(() => {
+    const date = new Date()
+    date.setDate(date.getDate() + 2)
+    return date
+  })
+  const [remindersEnabled, setRemindersEnabled] = React.useState(true)
+  const [weeklyDigest, setWeeklyDigest] = React.useState(false)
+
+  const completedCount = tasks.filter((task) => task.completed).length
+  const remainingCount = tasks.length - completedCount
+  const progress = tasks.length
+    ? Math.round((completedCount / tasks.length) * 100)
+    : 0
+
+  const visibleTasks = tasks.filter((task) => {
+    const matchesSearch = `${task.title} ${task.description}`
+      .toLowerCase()
+      .includes(search.trim().toLowerCase())
+    const matchesFilter =
+      filter === 'all' ||
+      (filter === 'active' && !task.completed) ||
+      (filter === 'completed' && task.completed)
+
+    return matchesSearch && matchesFilter
+  })
+
+  const toggleTask = (id: number, completed: boolean) => {
+    setTasks((current) =>
+      current.map((task) => (task.id === id ? { ...task, completed } : task))
+    )
+
+    toast[completed ? 'success' : 'info'](
+      completed ? 'Task completed' : 'Task moved back to progress',
+      {
+        description: completed
+          ? 'Nice work. Your project progress is updated.'
+          : 'The task is back on your active list.',
+      }
+    )
+  }
+
+  const createTask = () => {
+    const title = draftTitle.trim()
+    if (!title) {
+      toast.error('Give your task a name first')
+      return
+    }
+
+    setTasks((current) => [
+      {
+        id: Date.now(),
+        title,
+        description: `Due ${draftDueDate.toLocaleDateString()}`,
+        category: draftCategory,
+        completed: false,
+      },
+      ...current,
+    ])
+    setDraftTitle('')
+    setDraftCategory('Development')
+    setCreateOpen(false)
+    toast.success('Task added to your project')
+  }
+
+  const confirmDelete = () => {
+    if (taskToDelete === null) return
+    setTasks((current) => current.filter((task) => task.id !== taskToDelete))
+    setTaskToDelete(null)
+    setDeleteOpen(false)
+    toast.success('Task deleted')
+  }
+
+  const openDeleteDialog = (id: number) => {
+    setTaskToDelete(id)
+    setDeleteOpen(true)
+  }
+
+  const taskBeingDeleted = tasks.find((task) => task.id === taskToDelete)
+
+  return (
+    <>
+      <ScrollView
+        className='flex-1 bg-background'
+        contentContainerStyle={{ paddingTop: insets.top }}
+        contentContainerClassName='container gap-6 px-5 pb-36'
+        showsVerticalScrollIndicator={false}
+      >
+        <View className='flex-row items-center justify-between gap-4'>
+          <View className='flex-1 gap-1'>
+            <Typography
+              variant='labelSmall'
+              className='tracking-widest text-primary'
+            >
+              MONDAY, PROJECT OVERVIEW
+            </Typography>
+            <Typography variant='headlineLarge'>Good morning</Typography>
+            <Typography variant='bodyMedium' className='text-muted-foreground'>
+              A clear plan makes room for great work.
+            </Typography>
+          </View>
+          <View className='size-12 items-center justify-center rounded-full bg-secondary'>
+            <Avatar size='lg'>
+              <AvatarImage
+                source={{
+                  uri: 'https://2.gravatar.com/avatar/f281d67bbfadb56753d7a8dcc6370d8b79c65e225219880371928ddccabb9c13?size=256&d=initials',
+                }}
+              />
+              <AvatarFallback>Ti</AvatarFallback>
+            </Avatar>
+          </View>
+        </View>
+
+        <Card variant='filled' className='rounded-4xl py-5'>
+          <CardHeader>
+            <View className='flex-row items-center justify-between'>
+              <Badge variant='outlined' startIcon={SparklesIcon}>
+                <Typography>YOUR WORKSPACE</Typography>
+              </Badge>
+              <Button
+                variant='text'
+                size='xs'
+                shape='square'
+                accessibilityLabel='Show project information'
+                onPress={() =>
+                  toast.info('Project Aurora', {
+                    description: 'Your personal space for focused work.',
+                  })
+                }
+              >
+                <Icon as={CircleHelpIcon} />
+              </Button>
+            </View>
+            <CardTitle variant='headlineSmall'>Project Aurora</CardTitle>
+            <CardDescription>
+              Bring ideas to life, one thoughtful step at a time.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className='gap-3'>
+            <View className='flex-row items-end justify-between'>
+              <View className='gap-1'>
+                <Typography variant='displaySmall' className='tabular-nums'>
+                  {progress}%
+                </Typography>
+                <Typography
+                  variant='labelSmall'
+                  className='text-muted-foreground'
+                >
+                  Overall progress
+                </Typography>
+              </View>
+              <View className='items-end gap-1'>
+                <Typography variant='titleMedium' className='tabular-nums'>
+                  {completedCount}/{tasks.length}
+                </Typography>
+                <Typography
+                  variant='labelSmall'
+                  className='text-muted-foreground'
+                >
+                  Tasks completed
+                </Typography>
+              </View>
+            </View>
+            <View
+              className='h-3 overflow-hidden rounded-full bg-background'
+              accessibilityRole='progressbar'
+              accessibilityValue={{ min: 0, max: 100, now: progress }}
+              accessibilityLabel='Project completion'
+            >
+              <View
+                className='h-full rounded-full bg-primary'
+                style={{ width: `${progress}%` }}
+              />
+            </View>
+          </CardContent>
+          <CardFooter className='items-center justify-between'>
+            <View className='flex-row items-center gap-2'>
+              <Avatar size='sm'>
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+              <Avatar size='sm'>
+                <AvatarFallback>MR</AvatarFallback>
+              </Avatar>
+              <Typography
+                variant='labelSmall'
+                className='text-muted-foreground'
+              >
+                +2 collaborators
+              </Typography>
+            </View>
+            <Badge>
+              <Typography>{remainingCount} remaining</Typography>
+            </Badge>
+          </CardFooter>
+        </Card>
+
+        <View className='gap-3'>
+          <View className='flex-row items-center justify-between gap-3'>
+            <View className='flex-1 gap-1'>
+              <Typography variant='titleLarge'>Your tasks</Typography>
+              <Typography variant='bodySmall' className='text-muted-foreground'>
+                Stay close to what matters today.
+              </Typography>
+            </View>
+            <Button
+              variant='tonal'
+              size='sm'
+              startIcon={PlusIcon}
+              onPress={() => setCreateOpen(true)}
+            >
+              New task
+            </Button>
+          </View>
+
+          <Input
+            label='Search tasks'
+            placeholder='Search your tasks'
+            leading={<Icon as={SearchIcon} />}
+            value={search}
+            onChangeText={setSearch}
+            returnKeyType='search'
+          />
+
+          <Select
+            value={filter}
+            onValueChange={setFilter}
+            options={FILTER_OPTIONS}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder='Filter tasks' />
+            </SelectTrigger>
+            <SelectContent title='Filter tasks'>
+              {Object.entries(FILTER_OPTIONS).map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  <Typography>{label}</Typography>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Card variant='outlined' className='rounded-3xl'>
+            <CardContent className='gap-1 py-2'>
+              {visibleTasks.length ? (
+                visibleTasks.map((task, index) => (
+                  <View key={task.id}>
+                    <View className='flex-row items-center gap-2 py-2'>
+                      <View className='min-w-0 flex-1'>
+                        <Checkbox
+                          label={task.title}
+                          description={task.description}
+                          value={task.completed}
+                          onValueChange={(value) => toggleTask(task.id, value)}
+                        />
+                      </View>
+                      <Badge variant='outlined'>
+                        <Typography>{task.category}</Typography>
+                      </Badge>
+                      <Button
+                        variant='text'
+                        size='xs'
+                        shape='square'
+                        accessibilityLabel={`Delete ${task.title}`}
+                        onPress={() => openDeleteDialog(task.id)}
+                      >
+                        <Icon
+                          as={Trash2Icon}
+                          className='text-muted-foreground'
+                        />
+                      </Button>
+                    </View>
+                    {index < visibleTasks.length - 1 ? <Separator /> : null}
+                  </View>
+                ))
+              ) : (
+                <View className='items-center gap-2 py-8'>
+                  <Typography variant='titleMedium'>No tasks found</Typography>
+                  <Typography
+                    variant='bodySmall'
+                    className='text-center text-muted-foreground'
+                  >
+                    Try a different search or filter.
+                  </Typography>
+                  <Button
+                    variant='text'
+                    size='sm'
+                    onPress={() => {
+                      setSearch('')
+                      setFilter('all')
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                </View>
+              )}
+            </CardContent>
+          </Card>
+        </View>
+
+        <Card variant='elevated' className='rounded-3xl'>
+          <CardHeader>
+            <View className='flex-row items-center justify-between'>
+              <CardDescription>NEXT MILESTONE</CardDescription>
+              <Badge variant='outlined' startIcon={CalendarDaysIcon}>
+                <Typography>UPCOMING</Typography>
+              </Badge>
+            </View>
+            <CardTitle>Product review</CardTitle>
+            <CardDescription>
+              Pick a date for your next project checkpoint.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DatePicker
+              mode='date'
+              value={draftDueDate}
+              onValueChange={(value) => {
+                if (value instanceof Date) setDraftDueDate(value)
+              }}
+            >
+              <DatePickerTrigger>
+                <DatePickerValue placeholder='Choose a date' />
+              </DatePickerTrigger>
+              <DatePickerContent>
+                <DatePickerDate title='Choose milestone date' />
+              </DatePickerContent>
+            </DatePicker>
+          </CardContent>
+          <CardFooter className='justify-between'>
+            <Typography variant='labelSmall' className='text-muted-foreground'>
+              {draftDueDate.toLocaleDateString()}
+            </Typography>
+            <Button
+              variant='text'
+              size='xs'
+              onPress={() =>
+                toast.success('Milestone date saved', {
+                  description: 'Your project timeline has been updated.',
+                })
+              }
+            >
+              Save date
+            </Button>
+          </CardFooter>
+        </Card>
+
+        <View className='gap-3'>
+          <View className='gap-1'>
+            <Typography variant='titleLarge'>Preferences</Typography>
+            <Typography variant='bodySmall' className='text-muted-foreground'>
+              Make your workspace work the way you do.
+            </Typography>
+          </View>
+          <Accordion defaultValue='notifications'>
+            <AccordionItem value='notifications'>
+              <AccordionTrigger>
+                <View className='flex-row items-center gap-3'>
+                  <Icon as={BellIcon} className='text-muted-foreground' />
+                  <Typography variant='titleSmall'>Notifications</Typography>
+                </View>
+              </AccordionTrigger>
+              <AccordionContent>
+                <Switch
+                  label='Task reminders'
+                  description='Get notified when a task is due.'
+                  value={remindersEnabled}
+                  onValueChange={setRemindersEnabled}
+                />
+              </AccordionContent>
+            </AccordionItem>
+            <Separator />
+            <AccordionItem value='digest'>
+              <AccordionTrigger>
+                <View className='flex-row items-center gap-3'>
+                  <Icon
+                    as={CalendarDaysIcon}
+                    className='text-muted-foreground'
+                  />
+                  <Typography variant='titleSmall'>Weekly digest</Typography>
+                </View>
+              </AccordionTrigger>
+              <AccordionContent>
+                <Switch
+                  label='Send me a weekly summary'
+                  description='A quick recap of progress every Friday.'
+                  value={weeklyDigest}
+                  onValueChange={setWeeklyDigest}
+                />
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </View>
+
+        <View className='gap-2 rounded-3xl bg-secondary p-4'>
+          <Typography variant='titleMedium'>Keep the momentum</Typography>
+          <Typography variant='bodySmall' className='text-muted-foreground'>
+            You have {remainingCount} {remainingCount === 1 ? 'task' : 'tasks'}{' '}
+            left. Every small step counts.
+          </Typography>
+          <Button
+            variant='text'
+            size='sm'
+            className='self-start'
+            endIcon={ChevronRightIcon}
+            onPress={() =>
+              toast.info('You are making progress', {
+                description: `${completedCount} tasks completed in this project.`,
+              })
+            }
+          >
+            View progress
+          </Button>
+        </View>
+      </ScrollView>
+
+      <FabMenu className='absolute right-5 bottom-5'>
+        <FabMenuContent>
+          <FabMenuItem icon={PlusIcon} onPress={() => setCreateOpen(true)}>
+            New task
+          </FabMenuItem>
+          <FabMenuItem
+            icon={CalendarDaysIcon}
+            onPress={() =>
+              toast.info('Next milestone', {
+                description: `Product review · ${draftDueDate.toLocaleDateString()}`,
+              })
+            }
+          >
+            View milestone
+          </FabMenuItem>
+          <FabMenuItem
+            icon={SearchIcon}
+            onPress={() => {
+              setSearch('')
+              setFilter('active')
+              toast.success('Showing active tasks')
+            }}
+          >
+            Active tasks
+          </FabMenuItem>
+        </FabMenuContent>
+
+        <FabMenuTrigger
+          icon={PlusIcon}
+          accessibilityLabel='Open quick actions'
+          closeAccessibilityLabel='Close quick actions'
+        />
+      </FabMenu>
+
+      <BottomSheet open={createOpen} onOpenChange={setCreateOpen}>
+        <BottomSheetContent snapPoints={[0.72, 0.9]}>
+          <BottomSheetHeader>
+            <BottomSheetTitle>Create a task</BottomSheetTitle>
+            <BottomSheetDescription>
+              Add a task to Project Aurora and choose how to track it.
+            </BottomSheetDescription>
+          </BottomSheetHeader>
+
+          <Input
+            label='Task name'
+            placeholder='What needs to get done?'
+            value={draftTitle}
+            onChangeText={setDraftTitle}
+            returnKeyType='done'
+          />
+
+          <View className='gap-2'>
+            <Typography variant='titleSmall'>Category</Typography>
+            <RadioGroup
+              accessibilityLabel='Task category'
+              value={draftCategory}
+              onValueChange={(value) => setDraftCategory(value as TaskCategory)}
+            >
+              <RadioGroupItem value='Design' label='Design' />
+              <RadioGroupItem value='Development' label='Development' />
+              <RadioGroupItem value='Planning' label='Planning' />
+            </RadioGroup>
+          </View>
+
+          <BottomSheetFooter>
+            <Button
+              variant='outlined'
+              size='md'
+              onPress={() => setCreateOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              size='md'
+              disabled={!draftTitle.trim()}
+              onPress={createTask}
+            >
+              Add task
+            </Button>
+          </BottomSheetFooter>
+        </BottomSheetContent>
+      </BottomSheet>
+
+      <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this task?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {taskBeingDeleted
+                ? `“${taskBeingDeleted.title}” will be permanently removed from this project.`
+                : 'This task will be permanently removed from this project.'}{' '}
+              This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className='gap-2'>
+            <AlertDialogClose>Cancel</AlertDialogClose>
+            <AlertDialogAction variant='filled' onPress={confirmDelete}>
+              Delete task
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}

@@ -1,0 +1,54 @@
+---
+title: Create Safe Context
+description: Create a typed React context hook with a descriptive missing-provider error.
+tags: [lib, react, context, typescript]
+---
+
+`createSafeContext` creates a React context and its matching hook as a tuple. The hook returns the context value when a provider is present and throws a descriptive error when the component tree is missing that provider.
+
+## Install
+
+<InstallComponent comp='lib-create-safe-context' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='lib-create-safe-context' />
+
+## Usage
+
+```tsx
+import * as React from 'react'
+import { createSafeContext } from '@/lib/create-safe-context'
+
+type Session = { userId: string }
+
+const [useSession, SessionContext] = createSafeContext<Session>(
+  'useSession must be used within SessionProvider'
+)
+
+function SessionProvider({ children }: React.PropsWithChildren) {
+  const session = { userId: 'user_123' }
+
+  return (
+    <SessionContext.Provider value={session}>
+      {children}
+    </SessionContext.Provider>
+  )
+}
+
+function Profile() {
+  const session = useSession()
+  return <p>{session.userId}</p>
+}
+```
+
+## API References
+
+| API                         | Type                                                   | Description                                                                                                             |
+| --------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `createSafeContext<TValue>` | `(errorMessage?: string) => [useSafeContext, Context]` | Returns a hook and a React context typed with `TValue`.                                                                 |
+| `errorMessage`              | `string`                                               | Optional error shown when the hook is used without a provider. Defaults to `useContext must be used within a Provider`. |
+
+The returned context is initialized with `null`; the hook treats a null context value as a missing provider.

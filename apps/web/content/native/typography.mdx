@@ -1,0 +1,33 @@
+---
+title: Typography
+description: A shared text component with display, headline, title, body, and label variants.
+tags: [typography, native, text, design-system]
+---
+
+A shared text component with display, headline, title, body, and label variants.
+
+## Install
+
+<InstallComponent comp='native-typography' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-typography' />
+
+## Usage
+
+Use `Typography` instead of applying text styles independently throughout the application. Select a style through `variant`; add Uniwind classes through `className`. The module also exports TypographyContext for components that provide inherited text classes.
+
+Exports `Typography`, `TypographyContext`, and `typographyVariants`.
+
+## API References
+
+| API                     | Type                                                                                                                                                                                                                                                            | Description                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `variant`               | `'displayLarge' \| 'displayMedium' \| 'displaySmall' \| 'headlineLarge' \| 'headlineMedium' \| 'headlineSmall' \| 'titleLarge' \| 'titleMedium' \| 'titleSmall' \| 'bodyLarge' \| 'bodyMedium' \| 'bodySmall' \| 'labelLarge' \| 'labelMedium' \| 'labelSmall'` | Typography style. Defaults to `bodyMedium`.                 |
+| `className`             | `string`                                                                                                                                                                                                                                                        | Additional Uniwind classes.                                 |
+| React Native Text props | `TextProps`                                                                                                                                                                                                                                                     | Other Text props are forwarded to the underlying component. |
+| `TypographyContext`     | Context                                                                                                                                                                                                                                                         | Context for inherited text classes.                         |
+| `typographyVariants`    | CVA variant definition                                                                                                                                                                                                                                          | Exported variant definition for the Typography component.   |

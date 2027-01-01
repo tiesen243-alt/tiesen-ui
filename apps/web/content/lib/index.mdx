@@ -1,0 +1,25 @@
+---
+title: Lib
+description: Shared TypeScript utilities for application logic, validation, dates, and styling.
+tags: [lib, utilities, typescript, helpers]
+---
+
+The Lib registry contains small, reusable TypeScript modules that can be copied into an application independently of the visual component collections.
+
+Use it for shared application logic such as generating stable identifiers, validating environment variables, creating safe React contexts, formatting dates, or composing class names. The modules are intended to live in your project's source tree and can be edited like any other local utility.
+
+## Available utilities
+
+| Utility                                              | Purpose                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| [Create Env](/docs/lib/create-env)                   | Validate and expose shared, server, and client environment variables through Standard Schema-compatible validators. |
+| [Create ID](/docs/lib/create-id)                     | Generate compact identifiers for application records and UI state.                                                  |
+| [Create Safe Context](/docs/lib/create-safe-context) | Create a React context hook that throws a clear error when used outside its provider.                               |
+| [Date Utilities](/docs/lib/date-fns)                 | Work with calendar days, month ranges, and localized date/time formatting.                                          |
+| [Effect Env](/docs/lib/effect-env)                   | Validate environment variables with Effect Schema and enforce server/client key conventions.                        |
+| [Standard Schema](/docs/lib/standard-schema)         | Provide the Standard Schema V1 interface used by validation utilities.                                              |
+| [Class Name Utility](/docs/lib/utils)                | Re-export the `cn` class-name helper.                                                                               |
+
+## Installation
+
+Register the Lib collection by following the [installation guide](/docs/installation), then install an individual utility from its page. Utilities are copied into your project; they are not required to be consumed as a separately published runtime package.

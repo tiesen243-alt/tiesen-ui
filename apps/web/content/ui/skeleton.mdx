@@ -1,0 +1,81 @@
+---
+title: Skeleton
+description: Loading placeholders with text, circular, and rectangular shapes and optional animations.
+tags: [ui, skeleton, loading, feedback, react]
+---
+
+The `Skeleton` component represents content that is loading. Use it to preserve the structure of a page while data is being fetched, reducing layout shifts and making loading states easier to understand.
+
+## Preview
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value='Preview'>
+    <PreviewComponent comp='example-skeleton' />
+  </Tab>
+  <Tab value='Code'>
+    <ComponentSource comp='example-skeleton' />
+  </Tab>
+</Tabs>
+
+## Install
+
+<InstallComponent comp='ui-skeleton' />
+
+### Manual
+
+<Steps>
+<Step>
+
+The shimmer animation requires a custom CSS keyframe. Add the following definition to your global CSS file:
+
+```css
+@theme inline {
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+```
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='ui-skeleton' />
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Skeleton } from '@/components/ui/skeleton'
+
+export function ProfileLoading() {
+  return (
+    <div className='flex items-center gap-3'>
+      <Skeleton variant='circular' className='size-12' />
+      <div className='flex flex-1 flex-col gap-2'>
+        <Skeleton variant='text' className='h-4 w-36' />
+        <Skeleton variant='text' className='h-3 w-52' />
+      </div>
+    </div>
+  )
+}
+```
+
+Use `className` to control dimensions. The `text` variant is useful for inline text placeholders; the `circular` variant is useful for avatars; and the `rectangular` variant works for images and content panels.
+
+## API References
+
+| Prop        | Type                                    | Description                                                             |
+| ----------- | --------------------------------------- | ----------------------------------------------------------------------- |
+| `variant`   | `'text' \| 'circular' \| 'rectangular'` | Placeholder shape. Defaults to `rectangular`.                           |
+| `animation` | `'pulse' \| 'shimmer' \| 'solid'`       | Loading treatment. Defaults to `shimmer`.                               |
+| `className` | `string`                                | Additional Tailwind CSS classes, commonly used to set width and height. |
+| Other props | `React.HTMLAttributes<HTMLDivElement>`  | Standard HTML attributes forwarded to the rendered element.             |

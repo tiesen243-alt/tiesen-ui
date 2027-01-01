@@ -2,6 +2,14 @@
   "$schema": "../../node_modules/turbo/schema.json",
   "extends": ["//"],
   "tasks": {
+    "build:registry": {
+      "dependsOn": ["^build"],
+      "outputs": ["__registry__/**"]
+    },
+    "build:shadcn": {
+      "dependsOn": ["build:registry"],
+      "outputs": ["public/r/**"]
+    },
     "build": {
       "dependsOn": ["build:shadcn"],
       "outputs": [
@@ -10,13 +18,6 @@
         "!.next/dev/**",
         "next-env.d.ts"
       ]
-    },
-    "build:shadcn": {
-      "dependsOn": ["build:registry"],
-      "outputs": ["public/r/**"]
-    },
-    "build:registry": {
-      "outputs": ["__registry__/**"]
     },
     "dev": {
       "dependsOn": ["^build"]

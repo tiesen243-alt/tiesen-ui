@@ -1,0 +1,36 @@
+---
+title: Accordion
+description: Expandable sections with single or multiple item selection and animated content.
+tags: [accordion, native, disclosure]
+---
+
+Expandable sections with single or multiple item selection and animated content.
+
+## Install
+
+<InstallComponent comp='native-accordion' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-accordion' />
+
+## Usage
+
+Compose each item from a trigger and collapsible content. Set the root `type` to `single` for one open item or `multiple` for an array of open values.
+
+Exports `Accordion`, `AccordionItem`, `AccordionTrigger`, and `AccordionContent`.
+
+## API References
+
+| API                       | Type                                  | Description                                            |
+| ------------------------- | ------------------------------------- | ------------------------------------------------------ |
+| `Accordion.type`          | `'single' \| 'multiple'`              | Selection mode. Defaults to `single`.                  |
+| `Accordion.value`         | `string \| string[]`                  | Controlled selected value.                             |
+| `Accordion.defaultValue`  | `string \| string[]`                  | Initial selected value for uncontrolled use.           |
+| `Accordion.onValueChange` | `(value: string \| string[]) => void` | Called when the selected value changes.                |
+| `AccordionItem.value`     | `string`                              | Required identifier for the item.                      |
+| `AccordionItem.disabled`  | `boolean`                             | Prevents the item from being expanded.                 |
+| `AccordionTrigger`        | React Native `Pressable` props        | Props are forwarded to the trigger.                    |
+| `AccordionContent`        | React Native `View` props             | Props are forwarded to the animated content container. |

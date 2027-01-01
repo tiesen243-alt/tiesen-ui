@@ -1,0 +1,11 @@
+@import '@tiesen/ui/tailwind.css';
+@import 'uniwind';
+
+@source '../node_modules/@tiesen/native/dist/**/*.mjs';
+
+@theme inline {
+  --font-normal: 'Geist_400Regular',
+  --font-medium: 'Geist_500Medium',
+  --font-bold: 'Geist_700Bold',
+  --font-black: 'Geist_900Black';
+}

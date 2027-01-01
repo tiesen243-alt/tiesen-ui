@@ -1,0 +1,35 @@
+---
+title: Input
+description: A React Native text input with filled or outlined styling, labels, adornments, and helper text.
+tags: [input, native, form, text-input]
+---
+
+A React Native text input with filled or outlined styling, labels, adornments, and helper text.
+
+## Install
+
+<InstallComponent comp='native-input' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-input' />
+
+## Usage
+
+Use `Input` for text entry. It forwards React Native TextInput props and adds an optional label, supporting text, error message, and leading or trailing content.
+
+Exports `Input`.
+
+## API References
+
+| API                          | Type                     | Description                                                                                                     |
+| ---------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `variant`                    | `'filled' \| 'outlined'` | Input visual treatment.                                                                                         |
+| `label`                      | `string`                 | Optional floating label.                                                                                        |
+| `supportingText`             | `string`                 | Helper text displayed below the input.                                                                          |
+| `errorMessage`               | `string`                 | Validation message that applies invalid styling.                                                                |
+| `disabled`                   | `boolean`                | Prevents text entry and applies disabled styling.                                                               |
+| `leading`, `trailing`        | `ReactNode`              | Optional adornments displayed around the text input.                                                            |
+| React Native TextInput props | `TextInputProps`         | Also accepts props such as `value`, `defaultValue`, `onChangeText`, keyboard settings, and accessibility props. |

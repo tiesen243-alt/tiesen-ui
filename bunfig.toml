@@ -1,7 +1,6 @@
-[install]
-linker = "isolated"
-linkWorkspacePackages = true
+smol = true
+telemetry = false
 
-[run]
-bun = true
-silent = true
+[install]
+linkWorkspacePackages = true
+linker = "isolated"

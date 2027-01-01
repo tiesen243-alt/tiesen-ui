@@ -1,0 +1,34 @@
+---
+title: Switch
+description: A touchable on/off control with optional label and supporting description.
+tags: [switch, native, form, toggle]
+---
+
+A touchable on/off control with optional label and supporting description.
+
+## Install
+
+<InstallComponent comp='native-switch' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-switch' />
+
+## Usage
+
+Use `value` with `onValueChange` for controlled state, or `defaultValue` for uncontrolled use. Add a label and description to explain what the setting controls.
+
+Exports `Switch`.
+
+## API References
+
+| API                    | Type                       | Description                                            |
+| ---------------------- | -------------------------- | ------------------------------------------------------ |
+| `value`                | `boolean`                  | Controlled switch state.                               |
+| `defaultValue`         | `boolean`                  | Initial state for uncontrolled use.                    |
+| `onValueChange`        | `(value: boolean) => void` | Called when the switch state changes.                  |
+| `label`, `description` | `string`                   | Optional primary and supporting text.                  |
+| `disabled`             | `boolean`                  | Prevents interaction.                                  |
+| TouchableOpacity props | `TouchableOpacityProps`    | Additional React Native touchable props are forwarded. |

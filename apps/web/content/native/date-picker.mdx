@@ -1,0 +1,38 @@
+---
+title: Date Picker
+description: A bottom-sheet date, time, date-time, or date-range picker with localized display.
+tags: [date-picker, native, calendar, time, form]
+---
+
+A bottom-sheet date, time, date-time, or date-range picker with localized display.
+
+## Install
+
+<InstallComponent comp='native-date-picker' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-date-picker' />
+
+## Usage
+
+Compose `DatePicker` with `DatePickerTrigger`, `DatePickerValue`, and `DatePickerContent`. Place `DatePickerDate`, `DatePickerTime`, or `DatePickerDateRange` inside the content to match the selected mode. In range mode, the value is a `{ from, to }` object.
+
+Exports `DatePicker`, `DatePickerTrigger`, `DatePickerValue`, `DatePickerContent`, `DatePickerDate`, `DatePickerTime`, and `DatePickerDateRange`.
+
+## API References
+
+| API                              | Type                                              | Description                                                                   |
+| -------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `mode`                           | `'date' \| 'time' \| 'datetime' \| 'date-range'`  | Picker mode. Defaults to `date`.                                              |
+| `value`, `defaultValue`          | `Date \| DateRange \| undefined`                  | Controlled value or initial value.                                            |
+| `onValueChange`                  | `(value: Date \| DateRange \| undefined) => void` | Called after the user confirms a selection.                                   |
+| `min`, `max`                     | `Date`                                            | Optional date boundaries.                                                     |
+| `locale`                         | `string`                                          | Locale for labels and formatting. Defaults to `en-US`.                        |
+| `step`                           | `number`                                          | Time step in seconds. Must be an integer from `1` to `3599`; defaults to `1`. |
+| `disabled`                       | `boolean`                                         | Disables the trigger.                                                         |
+| `errorMessage`, `supportingText` | `string`                                          | Optional validation and helper text.                                          |
+| `DatePickerTrigger`              | Button props                                      | Supports Button `variant`, `shape`, and `size`.                               |
+| `DatePickerValue`                | Typography props                                  | Supports Typography props and a `placeholder`.                                |

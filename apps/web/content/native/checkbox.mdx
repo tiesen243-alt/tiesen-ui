@@ -1,0 +1,35 @@
+---
+title: Checkbox
+description: A touchable checkbox with optional label, description, and indeterminate state.
+tags: [checkbox, native, form, input]
+---
+
+A touchable checkbox with optional label, description, and indeterminate state.
+
+## Install
+
+<InstallComponent comp='native-checkbox' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-checkbox' />
+
+## Usage
+
+Use `value` with `onValueChange` for controlled state, or `defaultValue` for an uncontrolled checkbox. An optional label and description provide context; `indeterminate` displays a mixed state.
+
+Exports `Checkbox`.
+
+## API References
+
+| API                    | Type                       | Description                                                 |
+| ---------------------- | -------------------------- | ----------------------------------------------------------- |
+| `value`                | `boolean`                  | Controlled checked state.                                   |
+| `defaultValue`         | `boolean`                  | Initial checked state for uncontrolled use.                 |
+| `onValueChange`        | `(value: boolean) => void` | Called when the checked state changes.                      |
+| `label`, `description` | `string`                   | Optional primary and supporting text.                       |
+| `indeterminate`        | `boolean`                  | Displays a mixed state.                                     |
+| `disabled`             | `boolean`                  | Prevents interaction.                                       |
+| TouchableOpacity props | `TouchableOpacityProps`    | Additional touchable and accessibility props are forwarded. |

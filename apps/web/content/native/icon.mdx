@@ -1,0 +1,31 @@
+---
+title: Icon
+description: A Uniwind-aware wrapper for Lucide React Native icons with inherited typography color.
+tags: [icon, native, lucide, uniwind]
+---
+
+A Uniwind-aware wrapper for Lucide React Native icons with inherited typography color.
+
+## Install
+
+<InstallComponent comp='native-icon' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-icon' />
+
+## Usage
+
+Pass the desired Lucide React Native component to the required `as` prop. The wrapper resolves size and color from Uniwind class names and inherits the current TypographyContext text class unless overridden.
+
+Exports `Icon`.
+
+## API References
+
+| API               | Type          | Description                                                                  |
+| ----------------- | ------------- | ---------------------------------------------------------------------------- |
+| `as`              | `LucideIcon`  | Required icon component from `lucide-react-native`.                          |
+| `className`       | `string`      | Additional Uniwind classes. Defaults include `size-5` and `text-foreground`. |
+| Lucide icon props | `LucideProps` | Other props are forwarded, including size, color, and stroke configuration.  |

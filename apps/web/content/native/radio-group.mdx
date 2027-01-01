@@ -1,0 +1,37 @@
+---
+title: Radio Group
+description: A single-choice group with accessible radio items and optional descriptions.
+tags: [radio-group, native, form, selection]
+---
+
+A single-choice group with accessible radio items and optional descriptions.
+
+## Install
+
+<InstallComponent comp='native-radio-group' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-radio-group' />
+
+## Usage
+
+Wrap related `RadioGroupItem` components in `RadioGroup`. Give each item a unique `value` and visible `label`; use `description` for supporting text. The group supports controlled and uncontrolled selection.
+
+Exports `RadioGroup` and `RadioGroupItem`.
+
+## API References
+
+| API                          | Type                      | Description                                      |
+| ---------------------------- | ------------------------- | ------------------------------------------------ |
+| `RadioGroup.value`           | `string`                  | Controlled selected value.                       |
+| `RadioGroup.defaultValue`    | `string`                  | Initial selected value for uncontrolled use.     |
+| `RadioGroup.disabled`        | `boolean`                 | Disables the group and its items.                |
+| `RadioGroup.onValueChange`   | `(value: string) => void` | Called when the selected value changes.          |
+| `RadioGroupItem.label`       | `string`                  | Required item label.                             |
+| `RadioGroupItem.value`       | `string`                  | Required value associated with the item.         |
+| `RadioGroupItem.description` | `string`                  | Optional supporting description.                 |
+| `RadioGroupItem.disabled`    | `boolean`                 | Disables an individual item.                     |
+| TouchableOpacity props       | `TouchableOpacityProps`   | Items also forward React Native touchable props. |

@@ -1,0 +1,32 @@
+---
+title: Badge
+description: A compact label with elevated or outlined styling and optional leading or trailing icons.
+tags: [badge, native, label, status]
+---
+
+A compact label with elevated or outlined styling and optional leading or trailing icons.
+
+## Install
+
+<InstallComponent comp='native-badge' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-badge' />
+
+## Usage
+
+Use `Badge` for short status labels, categories, and counts. Pass Lucide React Native icons through `startIcon` or `endIcon`; the component inherits text styling from its variant.
+
+Exports `Badge` and `badgeVariants`.
+
+## API References
+
+| API                     | Type                       | Description                                            |
+| ----------------------- | -------------------------- | ------------------------------------------------------ |
+| `variant`               | `'elevated' \| 'outlined'` | Badge visual treatment. Defaults to `elevated`.        |
+| `startIcon`, `endIcon`  | `LucideIcon`               | Optional leading and trailing icons.                   |
+| `children`              | `ReactNode`                | Badge label or content.                                |
+| React Native View props | `ViewProps`                | Other View props are forwarded to the badge container. |

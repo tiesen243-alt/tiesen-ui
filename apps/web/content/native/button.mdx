@@ -1,0 +1,34 @@
+---
+title: Button
+description: A touchable button with Material-inspired variants, sizes, shapes, and optional icons.
+tags: [button, native, action, control]
+---
+
+A touchable button with Material-inspired variants, sizes, shapes, and optional icons.
+
+## Install
+
+<InstallComponent comp='native-button' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-button' />
+
+## Usage
+
+Use the button for primary actions and navigation. Supply Lucide icons through `startIcon` or `endIcon`; use `textClassName` to customize label typography. Native TouchableOpacity interaction and accessibility props are forwarded.
+
+Exports `Button`, `buttonVariants`, and `buttonTextVariants`.
+
+## API References
+
+| API                    | Type                                                        | Description                                                                |
+| ---------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `variant`              | `'elevated' \| 'filled' \| 'tonal' \| 'outlined' \| 'text'` | Button treatment. Defaults to `filled`.                                    |
+| `size`                 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                      | Button size. Defaults to `sm`.                                             |
+| `shape`                | `'round' \| 'square'`                                       | Button shape. Defaults to `round`.                                         |
+| `startIcon`, `endIcon` | `LucideIcon`                                                | Optional leading and trailing icons.                                       |
+| `textClassName`        | `string`                                                    | Additional Uniwind classes for the button label.                           |
+| TouchableOpacity props | `TouchableOpacityProps`                                     | Also accepts props such as `onPress`, `disabled`, and accessibility props. |

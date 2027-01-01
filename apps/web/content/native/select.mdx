@@ -1,0 +1,36 @@
+---
+title: Select
+description: A bottom-sheet selection control for single-value or multiple-value forms.
+tags: [select, native, form, picker]
+---
+
+A bottom-sheet selection control for single-value or multiple-value forms.
+
+## Install
+
+<InstallComponent comp='native-select' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-select' />
+
+## Usage
+
+Compose `SelectTrigger`, `SelectValue`, and `SelectContent`, with `SelectItem` entries. Group related entries with `SelectGroup` and `SelectLabel`; use `SelectSeparator` between sections. Choose `type='multiple'` when the selected value should be an array.
+
+Exports `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, and `SelectSeparator`.
+
+## API References
+
+| API                              | Type                                                           | Description                                                                                       |
+| -------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `type`                           | `'single' \| 'multiple'`                                       | Selection mode. Defaults to `single`.                                                             |
+| `value`                          | `string \| string[]`                                           | Controlled selected value; use a string for single selection and an array for multiple selection. |
+| `defaultValue`                   | `string \| string[]`                                           | Initial selected value for uncontrolled use.                                                      |
+| `onValueChange`                  | `(value: string \| string[]) => void`                          | Called when the selected value changes.                                                           |
+| `options`                        | `Record<string, string> \| { value: string; label: string }[]` | Options supplied as a record or an array of value/label entries.                                  |
+| `errorMessage`, `supportingText` | `string`                                                       | Optional validation and helper text.                                                              |
+| `SelectItem.value`               | `string`                                                       | Required item value.                                                                              |
+| `SelectItem.children`            | `ReactNode`                                                    | Item content used as its label.                                                                   |

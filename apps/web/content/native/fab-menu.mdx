@@ -1,0 +1,34 @@
+---
+title: FAB Menu
+description: An expandable floating action button menu with labelled secondary actions.
+tags: [fab-menu, native, fab, actions]
+---
+
+An expandable floating action button menu with labelled secondary actions.
+
+## Install
+
+<InstallComponent comp='native-fab-menu' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-fab-menu' />
+
+## Usage
+
+Compose `FabMenu` with `FabMenuTrigger` and `FabMenuContent`. Place secondary actions in `FabMenuItem`. The menu may be controlled with `open` and `onOpenChange`, or initialized with `defaultOpen`; selecting an enabled item closes it.
+
+Exports `FabMenu`, `FabMenuTrigger`, `FabMenuContent`, and `FabMenuItem`.
+
+## API References
+
+| API              | Type                      | Description                                                                                  |
+| ---------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| `open`           | `boolean`                 | Controlled menu state.                                                                       |
+| `defaultOpen`    | `boolean`                 | Initial state for uncontrolled use. Defaults to `false`.                                     |
+| `onOpenChange`   | `(open: boolean) => void` | Called when the menu state changes.                                                          |
+| `FabMenuTrigger` | FAB props                 | Accepts FAB props except `icon`; adds `icon`, `closeIcon`, and accessible open/close labels. |
+| `FabMenuContent` | React Native `View` props | Props are forwarded to the content container.                                                |
+| `FabMenuItem`    | TouchableOpacity props    | Requires `icon: LucideIcon`.                                                                 |
