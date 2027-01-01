@@ -1,7 +1,9 @@
 'use client'
 
+import { getBaseUrl } from '@tiesen/lib'
 import { Callout } from 'fumadocs-ui/components/callout'
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock'
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
 import { Suspense, useMemo } from 'react'
 
 import { Index } from '../../__registry__'
@@ -34,4 +36,25 @@ function PreviewComponent({ comp }: { comp: keyof typeof Index }) {
   )
 }
 
-export { ComponentSource, PreviewComponent }
+const items = [
+  { key: 'npm', cmd: 'npx' },
+  { key: 'yarn', cmd: 'yarn dlx' },
+  { key: 'pnpm', cmd: 'pnpm dlx' },
+  { key: 'bun', cmd: 'bunx --bun' },
+]
+
+function InstallComponent({ comp }: { comp: keyof typeof Index }) {
+  const url = `${getBaseUrl()}/r/${comp}.json`
+
+  return (
+    <Tabs items={items.map((i) => i.key)}>
+      {items.map((item) => (
+        <Tab key={item.key} value={item.key}>
+          <DynamicCodeBlock lang='sh' code={`${item.cmd} shadcn add ${url}`} />
+        </Tab>
+      ))}
+    </Tabs>
+  )
+}
+
+export { ComponentSource, PreviewComponent, InstallComponent }
