@@ -1,0 +1,32 @@
+{
+  "name": "@tiesen/ui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.mts",
+      "default": "./dist/*.mjs"
+    },
+    "./tailwind.css": "./dist/tailwind.css"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "typecheck": "bun check"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@tiesen/lib": "workspace:",
+    "cva": "catalog:",
+    "lucide-react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:react",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:dev"
+  },
+  "peerDependencies": {
+    "react": "catalog:react"
+  }
+}

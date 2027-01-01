@@ -16,8 +16,6 @@ export default defineConfig({
   trailingComma: 'es5',
   useTabs: false,
 
-  jsdoc: true,
-
   sortImports: {
     groups: [
       'side_effect_style',
@@ -37,7 +35,7 @@ export default defineConfig({
   },
 
   sortTailwindcss: {
-    functions: ['clsx', 'cva', 'cn'],
-    stylesheet: './apps/web/styles/globals.css',
+    functions: ['cn', 'cva'],
+    stylesheet: './registries/ui/src/tailwind.css',
   },
 })
