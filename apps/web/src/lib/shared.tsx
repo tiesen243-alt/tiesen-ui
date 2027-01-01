@@ -3,17 +3,24 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
 import manifest from '@public/manifest.json' with { type: 'json' }
 import { GlobeIcon } from 'lucide-react'
 
+export const docsRoute = '/docs'
+export const gitConfig = {
+  user: 'tiesen243-alt',
+  repo: 'tiesen-ui',
+  branch: 'main',
+}
+
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: manifest.name,
     },
-    githubUrl: 'https://github.com/tiesen243-alt/tiesen-ui',
+    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
     links: [
       {
-        icon: <GlobeIcon />,
-        text: 'Portfolio',
         type: 'icon',
+        text: 'Portfolio',
+        icon: <GlobeIcon />,
         url: 'https://tiesen.id.vn',
       },
     ],

@@ -26,7 +26,23 @@ export function createMetadata(override: Metadata = {}): Metadata {
     title,
     description,
     authors: { name: 'Tiesen', url: getBaseUrl() },
-    keywords: ['Tiesen UI', 'Shadcn Registry', ...(override.keywords ?? [])],
+    keywords: [
+      'Tiesen UI',
+      'Shadcn Registry',
+      'Source-first UI',
+      'React Components',
+      'React Native Components',
+      'UI Component Registry',
+      'Tailwind CSS',
+      'Uniwind',
+      'TypeScript Utilities',
+      'Reusable Components',
+      'Copy and Paste Components',
+      'Shadcn UI',
+      'Web Components',
+      'Mobile UI Components',
+      ...(override.keywords ?? []),
+    ],
     openGraph: {
       ...override.openGraph,
       title,
@@ -46,7 +62,6 @@ export function createMetadata(override: Metadata = {}): Metadata {
     },
     manifest: `${baseUrl}/manifest.json`,
     verification: { google: 'dfsGgsTDdq4IwdTzb4p69XHyrPXvzFNmUMRxpuV4M8Q' },
-    other: { 'dmca-site-verification': 'OWtVUlcrSVcreXYvOHpqcytheE0xQT090' },
     alternates: { canonical: url, ...override.alternates },
   }
 }
