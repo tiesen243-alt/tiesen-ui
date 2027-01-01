@@ -8,7 +8,7 @@ Tiesen UI distributes source files through the shadcn CLI registry format. The C
 
 ## Prerequisites
 
-- A React, Next.js, or React Native project.
+- A React or React Native project.
 - [shadcn](https://ui.shadcn.com/docs/cli) initialized in the project with a `components.json` file.
 
 For a project that has not been initialized with shadcn, run:
@@ -23,7 +23,7 @@ Add the registry alias to your `components.json` with the shadcn CLI:
 
 <PackageCommand cmd='shadcn@latest registry add @tiesen=https://ui.tiesen.id.vn/r/{name}.json' />
 
-Replace `{name}` with the registry you want to register: `ui`, `native`, or `lib`. Run the command once for each registry you plan to use. This command registers the `@tiesen` namespace in `components.json`; it does not install a component by itself.
+The `{name}` placeholder represents the registry name and is resolved when installing items from the registry. You only need to register the `@tiesen` namespace once.
 
 ## Install an item
 

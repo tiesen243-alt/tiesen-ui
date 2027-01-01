@@ -23,7 +23,7 @@ export default ({ config }: ConfigContext) =>
 
     extra: {
       eas: {
-        projectId: 'af3932a6-aa37-4f4a-8935-6d7f6f135bc0',
+        projectId: 'c5ddc3ba-b525-4db9-9af7-56ba43fa6a93',
       },
     },
 

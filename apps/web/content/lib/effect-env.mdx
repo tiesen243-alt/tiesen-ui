@@ -6,10 +6,6 @@ tags: [lib, effect, environment, validation]
 
 `effectEnv` validates environment variables with [Effect Schema](https://effect.website/). It keeps server and client variable definitions separate, infers the validated output types from schemas, and enforces a naming convention for client variables.
 
-## Preview
-
-This is a TypeScript utility and has no visual preview.
-
 ## Install
 
 <InstallComponent comp='lib-effect-env' />
@@ -27,6 +23,8 @@ effect
 
 </Step>
 <Step>
+
+Copy and paste the following code into your project.
 
 <ComponentSource comp='lib-effect-env' />
 
@@ -57,14 +55,14 @@ Server keys must be uppercase and must not start with the client prefix. Client 
 
 ## API References
 
-| Option | Type | Description |
-| --- | --- | --- |
-| `clientPrefix` | `string` | Required prefix for client environment variable names. |
-| `shared` | `Record<string, Schema.Constraint>` | Optional schemas validated in both environments. |
-| `server` | `Record<string, Schema.Constraint>` | Required server-only schemas. |
-| `client` | `Record<string, Schema.Constraint>` | Required client-facing schemas. |
-| `runtimeEnv` | `Record<string, unknown>` | Optional source object; defaults to `process.env`. |
-| `isServer` | `boolean` | Explicitly overrides environment detection. Defaults to checking whether `window` is undefined. |
-| `skipValidation` | `boolean` | Skips validation when enabled. |
+| Option           | Type                                | Description                                                                                     |
+| ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `clientPrefix`   | `string`                            | Required prefix for client environment variable names.                                          |
+| `shared`         | `Record<string, Schema.Constraint>` | Optional schemas validated in both environments.                                                |
+| `server`         | `Record<string, Schema.Constraint>` | Required server-only schemas.                                                                   |
+| `client`         | `Record<string, Schema.Constraint>` | Required client-facing schemas.                                                                 |
+| `runtimeEnv`     | `Record<string, unknown>`           | Optional source object; defaults to `process.env`.                                              |
+| `isServer`       | `boolean`                           | Explicitly overrides environment detection. Defaults to checking whether `window` is undefined. |
+| `skipValidation` | `boolean`                           | Skips validation when enabled.                                                                  |
 
 The return value is inferred from the Effect Schema types in `shared`, `server`, and `client`. Invalid values produce an error containing the validation issues.

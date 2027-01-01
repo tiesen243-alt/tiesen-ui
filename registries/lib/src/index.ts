@@ -47,6 +47,7 @@ export default [
   {
     name: 'lib-effect-env',
     type: 'registry:lib',
+    dependencies: ['effect'],
     files: [
       {
         type: 'registry:lib',
@@ -67,6 +68,7 @@ export default [
   {
     name: 'lib-utils',
     type: 'registry:lib',
+    dependencies: ['cn'],
     files: [
       {
         type: 'registry:lib',

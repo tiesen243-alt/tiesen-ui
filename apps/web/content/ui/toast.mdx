@@ -23,24 +23,9 @@ The Toast component provides a shared notification queue for web applications. I
 
 ### Manual
 
-<Steps>
-<Step>
-
-Install the component dependencies:
-
-```package-install
-@base-ui/react cva lucide-react
-```
-
-</Step>
-<Step>
-
-Add the component source:
+Copy and paste the following code into your project.
 
 <ComponentSource comp='ui-toast' />
-
-</Step>
-</Steps>
 
 ## Usage
 
@@ -55,9 +40,11 @@ export function AppShell({ children }: React.PropsWithChildren) {
       {children}
       <button
         type='button'
-        onClick={() => toast.success('Changes saved', {
-          description: 'Your changes are ready.',
-        })}
+        onClick={() =>
+          toast.success('Changes saved', {
+            description: 'Your changes are ready.',
+          })
+        }
       >
         Save
       </button>

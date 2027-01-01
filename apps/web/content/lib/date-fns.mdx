@@ -6,23 +6,15 @@ tags: [lib, date, time, calendar, typescript]
 
 This module provides small date helpers used by calendar-oriented components. It includes month navigation, day-level comparisons, a fixed six-week calendar grid, time assignment, and localized date/time formatting.
 
-## Preview
-
-This utility module has no visual preview.
-
 ## Install
 
 <InstallComponent comp='lib-date-fns' />
 
 ### Manual
 
-<Steps>
-<Step>
+Copy and paste the following code into your project.
 
 <ComponentSource comp='lib-date-fns' />
-
-</Step>
-</Steps>
 
 ## Usage
 
@@ -48,19 +40,19 @@ console.log(label)
 
 ## API References
 
-| API | Type | Description |
-| --- | --- | --- |
-| `DateRange` | `{ from?: Date; to?: Date }` | Optional start and end dates for a range. |
-| `startOfMonth(date)` | `(date: Date) => Date` | Returns the first day of the input month. |
-| `addMonths(date, amount)` | `(date: Date, amount: number) => Date` | Returns the first day of the month offset by `amount`. |
-| `isSameDay(a, b)` | `(a?: Date, b?: Date) => boolean` | Compares year, month, and day. |
-| `isBeforeDay(a, b)` | `(a: Date, b: Date) => boolean` | Checks whether `a` is before `b`, ignoring time. |
-| `isAfterDay(a, b)` | `(a: Date, b: Date) => boolean` | Checks whether `a` is after `b`, ignoring time. |
-| `isBetweenDays(date, from, to)` | `(date: Date, from?: Date, to?: Date) => boolean` | Checks an inclusive date range. Returns false if either endpoint is missing. |
-| `getCalendarDays(month, weekStartsOn)` | `(month: Date, weekStartsOn?: number) => Date[]` | Returns 42 dates covering a six-week calendar grid. Defaults to Monday. |
-| `setTime(date, hours, minutes)` | `(date: Date, hours: number, minutes: number) => Date` | Returns a copy of the date with the given time and zero seconds/milliseconds. |
-| `formatDate(date, locale)` | `(date: Date, locale?: string) => string` | Formats a date using the locale. Defaults to `vi-VN`. |
-| `formatTime(date, locale, includeSeconds)` | `(date: Date, locale?: string, includeSeconds?: boolean) => string` | Formats time using a 24-hour clock. |
-| `formatDateTime(date, locale)` | `(date: Date, locale?: string) => string` | Combines the date and time formatters. |
+| API                                        | Type                                                                | Description                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `DateRange`                                | `{ from?: Date; to?: Date }`                                        | Optional start and end dates for a range.                                     |
+| `startOfMonth(date)`                       | `(date: Date) => Date`                                              | Returns the first day of the input month.                                     |
+| `addMonths(date, amount)`                  | `(date: Date, amount: number) => Date`                              | Returns the first day of the month offset by `amount`.                        |
+| `isSameDay(a, b)`                          | `(a?: Date, b?: Date) => boolean`                                   | Compares year, month, and day.                                                |
+| `isBeforeDay(a, b)`                        | `(a: Date, b: Date) => boolean`                                     | Checks whether `a` is before `b`, ignoring time.                              |
+| `isAfterDay(a, b)`                         | `(a: Date, b: Date) => boolean`                                     | Checks whether `a` is after `b`, ignoring time.                               |
+| `isBetweenDays(date, from, to)`            | `(date: Date, from?: Date, to?: Date) => boolean`                   | Checks an inclusive date range. Returns false if either endpoint is missing.  |
+| `getCalendarDays(month, weekStartsOn)`     | `(month: Date, weekStartsOn?: number) => Date[]`                    | Returns 42 dates covering a six-week calendar grid. Defaults to Monday.       |
+| `setTime(date, hours, minutes)`            | `(date: Date, hours: number, minutes: number) => Date`              | Returns a copy of the date with the given time and zero seconds/milliseconds. |
+| `formatDate(date, locale)`                 | `(date: Date, locale?: string) => string`                           | Formats a date using the locale. Defaults to `vi-VN`.                         |
+| `formatTime(date, locale, includeSeconds)` | `(date: Date, locale?: string, includeSeconds?: boolean) => string` | Formats time using a 24-hour clock.                                           |
+| `formatDateTime(date, locale)`             | `(date: Date, locale?: string) => string`                           | Combines the date and time formatters.                                        |
 
 These helpers use the JavaScript `Date` object and `Intl.DateTimeFormat`; they do not provide timezone database or timezone conversion utilities.
