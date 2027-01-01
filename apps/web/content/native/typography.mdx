@@ -24,8 +24,10 @@ Exports `Typography`, `TypographyContext`, and `typographyVariants`.
 
 ## API References
 
-- **variant:** `displayLarge`, `displayMedium`, `displaySmall`, `headlineLarge`, `headlineMedium`, `headlineSmall`, `titleLarge`, `titleMedium`, `titleSmall`, `bodyLarge`, `bodyMedium`, `bodySmall`, `labelLarge`, `labelMedium`, or `labelSmall` (default `bodyMedium`).
-- **className:** additional Uniwind classes.
-- Other props follow React Native Text props.
-- **TypographyContext:** context for inherited text classes.
-- **typographyVariants:** exported CVA variant definition.
+| API | Type | Description |
+| --- | --- | --- |
+| `variant` | `'displayLarge' \| 'displayMedium' \| 'displaySmall' \| 'headlineLarge' \| 'headlineMedium' \| 'headlineSmall' \| 'titleLarge' \| 'titleMedium' \| 'titleSmall' \| 'bodyLarge' \| 'bodyMedium' \| 'bodySmall' \| 'labelLarge' \| 'labelMedium' \| 'labelSmall'` | Typography style. Defaults to `bodyMedium`. |
+| `className` | `string` | Additional Uniwind classes. |
+| React Native Text props | `TextProps` | Other Text props are forwarded to the underlying component. |
+| `TypographyContext` | Context | Context for inherited text classes. |
+| `typographyVariants` | CVA variant definition | Exported variant definition for the Typography component. |
