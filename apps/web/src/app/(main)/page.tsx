@@ -1,7 +1,14 @@
 import { Typography } from '@tiesen/ui/components/typography'
 import { HomeLayout } from 'fumadocs-ui/layouts/home'
 
+import { createMetadata } from '@/lib/create-metadata'
 import { baseOptions } from '@/lib/shared'
+
+export const metadata = createMetadata({
+  openGraph: {
+    images: '/api/og',
+  },
+})
 
 export default function HomePage() {
   return (

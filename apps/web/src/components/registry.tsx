@@ -43,18 +43,21 @@ const items = [
   { key: 'bun', cmd: 'bunx --bun' },
 ]
 
-function InstallComponent({ comp }: { comp: keyof typeof Index }) {
-  const url = `${getBaseUrl()}/r/${comp}.json`
-
+function PackageCommand({ cmd }: { cmd: string }) {
   return (
     <Tabs items={items.map((i) => i.key)}>
       {items.map((item) => (
         <Tab key={item.key} value={item.key}>
-          <DynamicCodeBlock lang='sh' code={`${item.cmd} shadcn add ${url}`} />
+          <DynamicCodeBlock lang='sh' code={`${item.cmd} ${cmd}`} />
         </Tab>
       ))}
     </Tabs>
   )
 }
 
-export { ComponentSource, PreviewComponent, InstallComponent }
+function InstallComponent({ comp }: { comp: keyof typeof Index }) {
+  const url = `${getBaseUrl()}/r/${comp}.json`
+  return <PackageCommand cmd={`shadcn add ${url}`} />
+}
+
+export { ComponentSource, PreviewComponent, PackageCommand, InstallComponent }

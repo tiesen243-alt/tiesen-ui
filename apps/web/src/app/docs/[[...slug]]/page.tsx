@@ -10,6 +10,7 @@ import { createRelativeLink } from 'fumadocs-ui/mdx'
 import { notFound } from 'next/navigation'
 
 import { getMDXComponents } from '@/components/mdx'
+import { createMetadata } from '@/lib/create-metadata'
 import { source } from '@/lib/source'
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
@@ -26,7 +27,6 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
       <DocsBody>
         <MDXContent
           components={getMDXComponents({
-            // this allows you to link to other pages with relative file paths
             a: createRelativeLink(source, page),
           })}
         />
@@ -46,8 +46,15 @@ export async function generateMetadata(
   const page = source.getPage(params.slug)
   if (!page) notFound()
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-  }
+  const { title, description = '' } = page.data
+
+  return createMetadata({
+    title,
+    description,
+    keywords: page.data.tags,
+    openGraph: {
+      images: `/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
+      url: page.url,
+    },
+  })
 }
