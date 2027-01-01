@@ -24,9 +24,11 @@ Exports `FabMenu`, `FabMenuTrigger`, `FabMenuContent`, and `FabMenuItem`.
 
 ## API References
 
-- **open:** controlled menu state.
-- **defaultOpen:** initial state for uncontrolled use (default `false`).
-- **onOpenChange(open):** called when the menu state changes.
-- **FabMenuTrigger:** accepts FAB props except `icon`; adds `icon`, `closeIcon`, and accessible open/close labels.
-- **FabMenuContent:** accepts View props.
-- **FabMenuItem:** accepts TouchableOpacity props and requires `icon: LucideIcon`.
+| API | Type | Description |
+| --- | --- | --- |
+| `open` | `boolean` | Controlled menu state. |
+| `defaultOpen` | `boolean` | Initial state for uncontrolled use. Defaults to `false`. |
+| `onOpenChange` | `(open: boolean) => void` | Called when the menu state changes. |
+| `FabMenuTrigger` | FAB props | Accepts FAB props except `icon`; adds `icon`, `closeIcon`, and accessible open/close labels. |
+| `FabMenuContent` | React Native `View` props | Props are forwarded to the content container. |
+| `FabMenuItem` | TouchableOpacity props | Requires `icon: LucideIcon`. |

@@ -24,8 +24,10 @@ Exports `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and
 
 ## API References
 
-- **variant:** `'elevated' | 'filled' | 'outlined'` (default `elevated`).
-- **pressable:** renders the root as a touchable surface when enabled.
-- **onPress:** press handler used by a pressable card.
-- **Header / Content / Footer:** accept View props.
-- **Title / Description:** accept Typography props.
+| API | Type | Description |
+| --- | --- | --- |
+| `variant` | `'elevated' \| 'filled' \| 'outlined'` | Card visual treatment. Defaults to `elevated`. |
+| `pressable` | `boolean` | Renders the root as a touchable surface when enabled. |
+| `onPress` | `() => void` | Press handler used by a pressable card. |
+| `Header`, `Content`, `Footer` | React Native `View` props | Card layout sections accept View props. |
+| `Title`, `Description` | Typography props | Card text sections accept Typography props. |
