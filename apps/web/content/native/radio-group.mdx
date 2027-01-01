@@ -24,6 +24,14 @@ Exports `RadioGroup` and `RadioGroupItem`.
 
 ## API References
 
-- **RadioGroup:** `value?: string`, `defaultValue?: string`, `disabled?: boolean`, and `onValueChange(value: string)`.
-- **RadioGroupItem:** requires `label: string` and `value: string`; also supports `description?: string` and `disabled?: boolean`.
-- Items forward React Native TouchableOpacity props.
+| API | Type | Description |
+| --- | --- | --- |
+| `RadioGroup.value` | `string` | Controlled selected value. |
+| `RadioGroup.defaultValue` | `string` | Initial selected value for uncontrolled use. |
+| `RadioGroup.disabled` | `boolean` | Disables the group and its items. |
+| `RadioGroup.onValueChange` | `(value: string) => void` | Called when the selected value changes. |
+| `RadioGroupItem.label` | `string` | Required item label. |
+| `RadioGroupItem.value` | `string` | Required value associated with the item. |
+| `RadioGroupItem.description` | `string` | Optional supporting description. |
+| `RadioGroupItem.disabled` | `boolean` | Disables an individual item. |
+| TouchableOpacity props | `TouchableOpacityProps` | Items also forward React Native touchable props. |

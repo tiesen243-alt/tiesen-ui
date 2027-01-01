@@ -24,6 +24,10 @@ Exports `PortalProvider`, `PortalHost`, and `Portal`.
 
 ## API References
 
-- **PortalProvider:** requires `children` and provides the portal registry.
-- **PortalHost:** accepts `name?: string`; defaults to the internal host name.
-- **Portal:** requires `name: string` and `children: ReactNode`; accepts `hostName?: string` to target a custom host.
+| API | Type | Description |
+| --- | --- | --- |
+| `PortalProvider` | `{ children: ReactNode }` | Provides the portal registry for its child tree. |
+| `PortalHost.name` | `string` | Optional host name. Defaults to the internal host name. |
+| `Portal.name` | `string` | Required name of the target portal host. |
+| `Portal.children` | `ReactNode` | Required content rendered into the target host. |
+| `Portal.hostName` | `string` | Optional name of a custom host to target. |
