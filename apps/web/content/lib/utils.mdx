@@ -1,0 +1,59 @@
+---
+title: Class Name Utility
+description: Re-export the cn helper for composing conditional class names.
+tags: [lib, styling, classname, tailwind]
+---
+
+# Class Name Utility
+
+The `utils` module re-exports `cn` from the `cn` package. Use it to compose class names from static strings and conditional values while keeping class composition consistent across copied components.
+
+## Preview
+
+This utility has no visual preview.
+
+## Install
+
+<InstallComponent comp='lib-utils' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bun add cn
+```
+
+</Step>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/lib-utils
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='lib-utils' />
+
+</Step>
+</Steps>
+
+## Usage
+
+```ts
+import { cn } from '@/lib/utils'
+
+const className = cn(
+  'rounded-md px-3 py-2',
+  isActive && 'bg-primary text-primary-foreground',
+  isDisabled && 'pointer-events-none opacity-50'
+)
+```
+
+## API References
+
+| API | Type | Description |
+| --- | --- | --- |
+| `cn` | Re-export from `cn` | Class-name composition helper. Its accepted input values and merge behavior follow the installed `cn` package version. |

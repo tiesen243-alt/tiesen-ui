@@ -1,0 +1,46 @@
+---
+title: Typography
+description: A shared text component with display, headline, title, body, and label variants.
+tags: [typography, native, text, design-system]
+---
+
+A shared text component with display, headline, title, body, and label variants.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-typography' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-typography
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-typography' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Use `Typography` instead of applying text styles independently throughout the application. Select a style through `variant`; add Uniwind classes through `className`. The module also exports TypographyContext for components that provide inherited text classes.
+
+Exports `Typography`, `TypographyContext`, and `typographyVariants`.
+
+## API References
+
+- **variant:** `displayLarge`, `displayMedium`, `displaySmall`, `headlineLarge`, `headlineMedium`, `headlineSmall`, `titleLarge`, `titleMedium`, `titleSmall`, `bodyLarge`, `bodyMedium`, `bodySmall`, `labelLarge`, `labelMedium`, or `labelSmall` (default `bodyMedium`).
+- **className:** additional Uniwind classes.
+- Other props follow React Native Text props.
+- **TypographyContext:** context for inherited text classes.
+- **typographyVariants:** exported CVA variant definition.

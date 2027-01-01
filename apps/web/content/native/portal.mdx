@@ -1,0 +1,44 @@
+---
+title: Portal
+description: Render overlay content at a named host elsewhere in the React Native component tree.
+tags: [portal, native, overlay, provider]
+---
+
+Render overlay content at a named host elsewhere in the React Native component tree.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-portal' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-portal
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-portal' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Wrap the application tree in `PortalProvider` and render a `PortalHost` where overlay content should appear. Place `Portal` anywhere below the provider and give it a stable `name`; it registers its children with the selected host and unregisters them on unmount.
+
+Exports `PortalProvider`, `PortalHost`, and `Portal`.
+
+## API References
+
+- **PortalProvider:** requires `children` and provides the portal registry.
+- **PortalHost:** accepts `name?: string`; defaults to the internal host name.
+- **Portal:** requires `name: string` and `children: ReactNode`; accepts `hostName?: string` to target a custom host.

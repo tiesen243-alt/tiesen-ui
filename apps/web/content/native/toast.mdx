@@ -1,0 +1,46 @@
+---
+title: Toast
+description: An in-app notification queue with status variants and automatic dismissal.
+tags: [toast, native, notification, feedback]
+---
+
+An in-app notification queue with status variants and automatic dismissal.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-toast' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-toast
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-toast' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Wrap the application tree in `PortalProvider` and render `PortalHost` at the root overlay layer. Render `Toaster` once inside that provider; it uses the portal host to display notifications. Call the exported `toast` methods from event handlers or asynchronous flows. The implementation queues up to three notifications and pauses dismissal while a toast is being interacted with.
+
+Exports `Toaster` and the `toast` imperative API.
+
+## API References
+
+- **Toaster:** `position?: 'top' | 'bottom'` (default `bottom`) and React Native View props.
+- **toast.show(title, options?):** shows a default notification.
+- **toast.info / warn / success / error:** show a notification with the matching status; `warn` maps to `warning`.
+- **ToastOptions:** `type?: 'default' | 'info' | 'warning' | 'success' | 'error'`, `description?: ReactNode`, and `timeout?: number` in milliseconds.
+- **toast.dismiss(id) / toast.dismissAll():** dismiss one notification or clear the queue.

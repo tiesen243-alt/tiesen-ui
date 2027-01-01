@@ -1,0 +1,45 @@
+---
+title: Floating Action Button
+description: A prominent touchable action button with primary, secondary, and tertiary treatments.
+tags: [fab, native, button, action]
+---
+
+A prominent touchable action button with primary, secondary, and tertiary treatments.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-fab' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-fab
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-fab' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Use `Fab` for a prominent standalone action. The required `icon` prop accepts a Lucide React Native icon component; `variant` and `size` control its emphasis and dimensions.
+
+Exports `Fab` and `fabVariants`.
+
+## API References
+
+- **icon:** required `LucideIcon` from `lucide-react-native`.
+- **variant:** `'primary' | 'secondary' | 'tertiary'` (default `primary`).
+- **size:** `'default' | 'md' | 'lg'` (default `default`).
+- Also accepts TouchableOpacity props such as `onPress`, `disabled`, accessibility props, and `className`.

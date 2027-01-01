@@ -1,0 +1,63 @@
+---
+title: Standard Schema
+description: Standard Schema V1 contracts for library-independent validation.
+tags: [lib, schema, validation, typescript]
+---
+
+# Standard Schema
+
+This module defines the Standard Schema V1 interface: a small contract that allows validation libraries to expose a common validation shape without requiring application code to depend on one specific schema package.
+
+The Lib registry's `createEnv` utility uses this contract to accept compatible validators and infer their output types.
+
+## Preview
+
+This is a type-only contract and has no visual preview.
+
+## Install
+
+<InstallComponent comp='lib-standard-schema' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/lib-standard-schema
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='lib-standard-schema' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Most applications do not need to implement this interface directly. Use a validation library that provides Standard Schema compatibility, or implement the `~standard` property when building a custom validator.
+
+```ts
+import type { StandardSchemaV1 } from '@/lib/standard-schema'
+
+type Input = StandardSchemaV1.InferInput<typeof schema>
+type Output = StandardSchemaV1.InferOutput<typeof schema>
+```
+
+## API References
+
+| Type | Description |
+| --- | --- |
+| `StandardSchemaV1<Input, Output>` | The top-level schema contract with a readonly `~standard` property. |
+| `StandardSchemaV1.Props<Input, Output>` | Contains `version`, `vendor`, `validate`, and optional inferred `types`. |
+| `StandardSchemaV1.Result<Output>` | A success or failure result from validation. |
+| `StandardSchemaV1.SuccessResult<Output>` | Contains the validated `value`; `issues` is undefined. |
+| `StandardSchemaV1.FailureResult` | Contains a readonly array of validation `issues`. |
+| `StandardSchemaV1.Issue` | Describes a validation message and optional path. |
+| `StandardSchemaV1.Options` | Supports optional vendor-specific `libraryOptions`. |
+| `StandardSchemaV1.InferInput<Schema>` | Extracts the input type associated with a schema. |
+| `StandardSchemaV1.InferOutput<Schema>` | Extracts the output type associated with a schema. |
+
+The `validate` function may return its result synchronously or through a Promise. A result with no issues represents successful validation.

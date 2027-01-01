@@ -1,0 +1,78 @@
+---
+title: Installation
+description: Configure shadcn and add the Tiesen UI registries to your project.
+tags: [installation, shadcn, registry, setup]
+---
+
+# Installation
+
+Tiesen UI distributes source files through the shadcn CLI registry format. The CLI downloads the selected item and places the source in your project, where you can edit it directly.
+
+## Prerequisites
+
+- A React, Next.js, or React Native project.
+- [Bun](https://bun.sh/) installed. The commands below use `bunx`.
+- A shadcn configuration file (`components.json`) in the project root.
+
+For a project that has not been initialized with shadcn, run:
+
+```bash
+bunx shadcn@latest init
+```
+
+Review the generated `components.json` and make sure its aliases match your project structure.
+
+## Add the registries
+
+Register the collections you plan to use. Replace `{name}` with `lib`, `native`, or `ui`:
+
+```bash
+bunx shadcn@latest registry add @tiesen=https://ui.tiesen.id.vn/r/{name}.json
+```
+
+For example, add all three collections with:
+
+```bash
+bunx shadcn@latest registry add @tiesen=https://ui.tiesen.id.vn/r/lib.json
+bunx shadcn@latest registry add @tiesen=https://ui.tiesen.id.vn/r/native.json
+bunx shadcn@latest registry add @tiesen=https://ui.tiesen.id.vn/r/ui.json
+```
+
+You only need to register a collection once per project. Add only the registries that match the platform and functionality you need.
+
+## Install an item
+
+Use the item name shown on its documentation page. For example:
+
+```bash
+# Web component
+bunx shadcn@latest add @tiesen/ui-toast
+
+# React Native component
+bunx shadcn@latest add @tiesen/native-button
+
+# TypeScript utility
+bunx shadcn@latest add @tiesen/lib-create-id
+```
+
+The CLI resolves registry dependencies declared by an item and prompts before overwriting files when applicable. Check the generated files and adjust their import paths or aliases if your project uses a different folder layout.
+
+## Platform requirements
+
+### Web UI
+
+The UI registry targets React for the browser and uses Tailwind CSS. Components that use icons rely on `lucide-react`; the toast component also uses `@base-ui/react`. Include the registry's theme tokens and Tailwind setup in your application when using components that reference semantic colors such as `bg-primary`, `text-muted-foreground`, or `border-border`.
+
+### React Native
+
+The Native registry targets React Native and expects [Uniwind](https://uniwind.dev/) to be configured in the application. Components use `lucide-react-native`; bottom-sheet and date-picker components also rely on `react-native-safe-area-context`. Install and configure these peer dependencies according to your Expo or React Native setup.
+
+### Shared utilities
+
+The Lib registry contains TypeScript helpers. Some items have dependencies on other registry items; for example, `lib-create-env` declares a dependency on `lib-standard-schema`. The CLI installs declared registry dependencies automatically.
+
+## Next steps
+
+- Browse the [UI components](/docs/ui), [Native components](/docs/native), and [Lib utilities](/docs/lib).
+- Open an item's Install section for its exact registry name.
+- Read the API References before adapting the copied source to your application.

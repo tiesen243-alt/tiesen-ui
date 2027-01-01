@@ -1,0 +1,48 @@
+---
+title: Input
+description: A React Native text input with filled or outlined styling, labels, adornments, and helper text.
+tags: [input, native, form, text-input]
+---
+
+A React Native text input with filled or outlined styling, labels, adornments, and helper text.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-input' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-input
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-input' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Use `Input` for text entry. It forwards React Native TextInput props and adds an optional label, supporting text, error message, and leading or trailing content.
+
+Exports `Input`.
+
+## API References
+
+- **variant:** `'filled' | 'outlined'`.
+- **label:** optional floating label.
+- **supportingText:** helper text below the input.
+- **errorMessage:** validation message; applies invalid styling.
+- **disabled:** prevents text entry and applies disabled styling.
+- **leading / trailing:** optional adornments around the text input.
+- Also accepts React Native TextInput props such as `value`, `defaultValue`, `onChangeText`, keyboard settings, and accessibility props.

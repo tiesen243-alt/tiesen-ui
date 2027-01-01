@@ -1,0 +1,51 @@
+---
+title: Date Picker
+description: A bottom-sheet date, time, date-time, or date-range picker with localized display.
+tags: [date-picker, native, calendar, time, form]
+---
+
+A bottom-sheet date, time, date-time, or date-range picker with localized display.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-date-picker' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-date-picker
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-date-picker' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Compose `DatePicker` with `DatePickerTrigger`, `DatePickerValue`, and `DatePickerContent`. Place `DatePickerDate`, `DatePickerTime`, or `DatePickerDateRange` inside the content to match the selected mode. In range mode, the value is a `{ from, to }` object.
+
+Exports `DatePicker`, `DatePickerTrigger`, `DatePickerValue`, `DatePickerContent`, `DatePickerDate`, `DatePickerTime`, and `DatePickerDateRange`.
+
+## API References
+
+- **mode:** `'date' | 'time' | 'datetime' | 'date-range'` (default `date`).
+- **value / defaultValue:** `Date | DateRange | undefined`.
+- **onValueChange(value):** called after the user confirms a selection.
+- **min / max:** optional date boundaries.
+- **locale:** locale for labels and formatting (default `en-US`).
+- **step:** time step in seconds; integer from 1 to 3599 (default `1`).
+- **disabled:** disables the trigger.
+- **errorMessage / supportingText:** optional validation and helper text.
+- **DatePickerTrigger:** supports Button `variant`, `shape`, and `size`.
+- **DatePickerValue:** supports Typography props and a `placeholder`.

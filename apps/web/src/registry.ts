@@ -34,5 +34,25 @@ export default {
         },
       ],
     },
+    {
+      name: 'example-skeleton',
+      type: 'registry:example',
+      files: [
+        {
+          type: 'registry:example',
+          path: 'src/components/examples/skeleton.tsx',
+        },
+      ],
+    },
+    {
+      name: 'example-typography',
+      type: 'registry:example',
+      files: [
+        {
+          type: 'registry:example',
+          path: 'src/components/examples/typography.tsx',
+        },
+      ],
+    },
   ],
 } satisfies Registry

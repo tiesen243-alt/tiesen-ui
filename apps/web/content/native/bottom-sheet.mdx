@@ -1,0 +1,46 @@
+---
+title: Bottom Sheet
+description: A draggable modal sheet with configurable snap points and reusable header and footer sections.
+tags: [bottom-sheet, native, modal, overlay]
+---
+
+A draggable modal sheet with configurable snap points and reusable header and footer sections.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-bottom-sheet' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-bottom-sheet
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-bottom-sheet' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Place `BottomSheetTrigger` and `BottomSheetContent` inside the root. Compose content with header, title, description, and footer parts. Snap points are fractions of available sheet height; users can drag between valid points and dismiss the sheet.
+
+Exports `BottomSheet`, `BottomSheetTrigger`, `BottomSheetContent`, `BottomSheetHeader`, `BottomSheetTitle`, `BottomSheetDescription`, and `BottomSheetFooter`.
+
+## API References
+
+- **BottomSheet:** `open?: boolean` and `onOpenChange(open)`.
+- **BottomSheetTrigger:** accepts Button props.
+- **BottomSheetContent:** `snapPoints?: readonly number[]` plus View props. Each snap point must be greater than 0 and no more than `0.95`.
+- **BottomSheetHeader / Footer:** accept View props.
+- **BottomSheetTitle / Description:** accept Typography props.

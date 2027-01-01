@@ -1,0 +1,47 @@
+---
+title: Alert Dialog
+description: A modal confirmation dialog built from accessible React Native primitives.
+tags: [alert-dialog, native, modal, dialog]
+---
+
+A modal confirmation dialog built from accessible React Native primitives.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-alert-dialog' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-alert-dialog
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-alert-dialog' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Compose the root with a trigger and content. Use the header, title, and description to explain the decision, then place action or close controls in the footer. The root supports controlled and internal state.
+
+Exports `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogAction`, and `AlertDialogClose`.
+
+## API References
+
+- **AlertDialog:** `open?: boolean` and `onOpenChange(open)`.
+- **AlertDialogTrigger:** accepts Button props and opens the dialog.
+- **AlertDialogContent:** accepts View props and supports accessibility role and labelled-by props.
+- **AlertDialogHeader / Footer:** accept View props.
+- **AlertDialogTitle / Description:** accept Typography props.
+- **AlertDialogAction / Close:** accept Button props and close the dialog when pressed.

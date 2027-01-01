@@ -1,0 +1,53 @@
+---
+title: Create ID
+description: Generate compact identifiers for application records and client-side state.
+tags: [lib, id, identifier, typescript]
+---
+
+# Create ID
+
+`createId` generates a compact, URL-friendly identifier using a timestamp, a process-local counter, random entropy, and a runtime fingerprint. It is useful for application records, temporary keys, and client-side entities that need an identifier without a database round trip.
+
+## Preview
+
+This utility does not have a visual preview.
+
+## Install
+
+<InstallComponent comp='lib-create-id' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/lib-create-id
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='lib-create-id' />
+
+</Step>
+</Steps>
+
+## Usage
+
+```ts
+import { createId } from '@/lib/create-id'
+
+const id = createId()
+console.log(id)
+```
+
+The function accepts an optional random-number generator, which is useful when deterministic output is required in tests.
+
+## API References
+
+| API | Type | Description |
+| --- | --- | --- |
+| `createId` | `(rand?: () => number) => string` | Returns a compact identifier. The optional random function replaces the default random source. |
+
+The implementation prefers Web Crypto when available and falls back to `Math.random` otherwise. Do not use this helper as a cryptographic token, password, API key, or other security credential.

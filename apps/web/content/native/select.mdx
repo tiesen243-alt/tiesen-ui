@@ -1,0 +1,47 @@
+---
+title: Select
+description: A bottom-sheet selection control for single-value or multiple-value forms.
+tags: [select, native, form, picker]
+---
+
+A bottom-sheet selection control for single-value or multiple-value forms.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-select' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-select
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-select' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Compose `SelectTrigger`, `SelectValue`, and `SelectContent`, with `SelectItem` entries. Group related entries with `SelectGroup` and `SelectLabel`; use `SelectSeparator` between sections. Choose `type='multiple'` when the selected value should be an array.
+
+Exports `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, and `SelectSeparator`.
+
+## API References
+
+- **type:** `'single' | 'multiple'` (default `single`).
+- **value / defaultValue:** `string` for single selection or `string[]` for multiple selection.
+- **onValueChange(value):** called when the selected value changes.
+- **options:** `Record<string, string>` or an array of `{ value: string; label: string }` entries.
+- **errorMessage / supportingText:** optional validation and helper text.
+- **SelectItem:** requires `value: string`; its children provide the label.

@@ -1,0 +1,67 @@
+---
+title: Typography
+description: Semantic text styles for headings, paragraphs, lists, quotations, code, and captions.
+tags: [ui, typography, text, design-system, react]
+---
+
+The `Typography` component provides consistent text styles through a single API. It maps variants to semantic HTML elements by default and supports an `as` prop when the rendered element needs to differ from the visual style.
+
+## Preview
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value='Preview'>
+    <PreviewComponent comp='example-typography' />
+  </Tab>
+  <Tab value='Code'>
+    <ComponentSource comp='example-typography' />
+  </Tab>
+</Tabs>
+
+## Install
+
+<InstallComponent comp='ui-typography' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/ui-typography
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='ui-typography' />
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Typography } from '@/components/ui/typography'
+
+export function ArticleHeading() {
+  return (
+    <header className='space-y-2'>
+      <Typography variant='h1'>A useful page title</Typography>
+      <Typography variant='p' className='text-muted-foreground'>
+        A short introduction that explains what this page is about.
+      </Typography>
+    </header>
+  )
+}
+```
+
+Choose variants for their visual role and use `as` when you need a different semantic element. For example, a visually small label can be rendered as a `label` or paragraph where appropriate.
+
+## API References
+
+| Prop \\| Type \\| Description |
+| --- \\| --- \\| --- |
+| `variant` \\| `'h1' \\| 'h2' \\| 'h3' \\| 'h4' \\| 'p' \\| 'small' \\| 'ul' \\| 'ol' \\| 'blockquote' \\| 'code' \\| 'caption'` \\| Selects the typography style and default HTML element. Defaults to `p`. |
+| `as` \\| `React.ElementType` \\| Overrides the rendered HTML element without changing the selected visual variant. |
+| `className` \\| `string` \\| Additional Tailwind CSS classes. |
+| Other props \\| `React.ComponentProps<'p'>` \\| Standard paragraph element props forwarded to the rendered element. |

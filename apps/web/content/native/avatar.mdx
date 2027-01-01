@@ -1,0 +1,44 @@
+---
+title: Avatar
+description: A circular profile image with a text fallback while the image is unavailable.
+tags: [avatar, native, image, profile]
+---
+
+A circular profile image with a text fallback while the image is unavailable.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-avatar' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-avatar
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-avatar' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Place `AvatarImage` and `AvatarFallback` inside the root. The fallback remains visible until the image loads successfully and is restored when image loading fails.
+
+Exports `Avatar`, `AvatarImage`, and `AvatarFallback`.
+
+## API References
+
+- **Avatar:** `size?: 'sm' | 'md' | 'lg' | 'xl'` (default `md`), View props, and an optional accessibility label.
+- **AvatarImage:** accepts React Native Image props, including `source`.
+- **AvatarFallback:** accepts View props and renders its children while no image is loaded.

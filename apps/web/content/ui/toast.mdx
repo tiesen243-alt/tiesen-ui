@@ -1,16 +1,20 @@
 ---
 title: Toast
-description: lorem
+description: Display accessible, stacked notifications for application events and asynchronous operations.
+tags: [ui, toast, notification, feedback, react]
 ---
 
-<Tabs items={['Preview', 'Code']}>
-<Tab value='Preview'>
-  <PreviewComponent comp='example-toast' />
-</Tab>
+The Toast component provides a shared notification queue for web applications. It supports default, info, warning, success, error, and loading states, along with optional descriptions, actions, close controls, and promise-based updates.
 
-<Tab value='Code'>
-  <ComponentSource comp='example-toast' />
-</Tab>
+## Preview
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value='Preview'>
+    <PreviewComponent comp='example-toast' />
+  </Tab>
+  <Tab value='Code'>
+    <ComponentSource comp='example-toast' />
+  </Tab>
 </Tabs>
 
 ## Install
@@ -22,15 +26,86 @@ description: lorem
 <Steps>
 <Step>
 
+Install the component dependencies:
+
 ```package-install
-@base-ui/react lucide-react
+@base-ui/react cva lucide-react
 ```
 
 </Step>
+<Step>
+
+Add the component source:
 
 <ComponentSource comp='ui-toast' />
+
+</Step>
 </Steps>
 
 ## Usage
 
+Mount `ToastProvider` once near the root of your application. Use the exported `toast` object from event handlers or asynchronous operations.
+
+```tsx
+import { ToastProvider, toast } from '@/components/ui/toast'
+
+export function AppShell({ children }: React.PropsWithChildren) {
+  return (
+    <ToastProvider position='bottom-right'>
+      {children}
+      <button
+        type='button'
+        onClick={() => toast.success('Changes saved', {
+          description: 'Your changes are ready.',
+        })}
+      >
+        Save
+      </button>
+    </ToastProvider>
+  )
+}
+```
+
+The `toast.promise` helper can keep one notification synchronized with an asynchronous task:
+
+```ts
+toast.promise(saveDocument(), {
+  loading: 'Saving document...',
+  success: 'Document saved',
+  error: 'Unable to save document',
+})
+```
+
 ## API References
+
+### ToastProvider
+
+| Prop \\| Type \\| Description |
+| --- \\| --- \\| --- |
+| `position` \\| `'top-left' \\| 'top-center' \\| 'top-right' \\| 'bottom-left' \\| 'bottom-center' \\| 'bottom-right'` \\| Position of the notification viewport. Defaults to `bottom-right`. |
+| `children` \\| `ReactNode` \\| Application subtree rendered inside the provider. |
+
+### toast methods
+
+| Method \\| Description |
+| --- \\| --- |
+| `toast.show(title, options?)` \\| Adds a default toast. |
+| `toast.info(title, options?)` \\| Adds an informational toast. |
+| `toast.warn(title, options?)` \\| Adds a warning toast. |
+| `toast.success(title, options?)` \\| Adds a success toast. |
+| `toast.error(title, options?)` \\| Adds an error toast. |
+| `toast.promise(promise, messages)` \\| Updates a notification as the promise resolves or rejects. |
+| `toast.add(options)` \\| Adds a toast using the underlying Base UI toast manager. |
+| `toast.close(id)` \\| Closes a toast by its identifier. |
+
+### Toast options
+
+The options object follows the Base UI toast manager's add options, excluding `title` and `type`. Common fields include:
+
+| Option \\| Type \\| Description |
+| --- \\| --- \\| --- |
+| `description` \\| `ReactNode` \\| Secondary message shown below the title. |
+| `timeout` \\| `number` \\| Duration before automatic dismissal, in milliseconds. |
+| `actionProps` \\| Object \\| Optional action button configuration, including its label and click handler. |
+
+Use the `ToastProvider` position prop to select a viewport location. Individual toast methods select the visual status and can receive the same additional options.

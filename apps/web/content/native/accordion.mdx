@@ -1,0 +1,45 @@
+---
+title: Accordion
+description: Expandable sections with single or multiple item selection and animated content.
+tags: [accordion, native, disclosure]
+---
+
+Expandable sections with single or multiple item selection and animated content.
+
+## Preview
+
+This component targets React Native and is not rendered in the browser documentation preview. Install it in an Expo or React Native application to inspect its native behavior.
+
+## Install
+
+<InstallComponent comp='native-accordion' />
+
+### Manual
+
+<Steps>
+<Step>
+
+```bash
+bunx shadcn@latest add @tiesen/native-accordion
+```
+
+</Step>
+<Step>
+
+<ComponentSource comp='native-accordion' />
+
+</Step>
+</Steps>
+
+## Usage
+
+Compose each item from a trigger and collapsible content. Set the root `type` to `single` for one open item or `multiple` for an array of open values.
+
+Exports `Accordion`, `AccordionItem`, `AccordionTrigger`, and `AccordionContent`.
+
+## API References
+
+- **Accordion:** `type?: 'single' | 'multiple'` (default `single`), `value?: string | string[]`, `defaultValue?: string | string[]`, and `onValueChange(value)`.
+- **AccordionItem:** requires `value: string`; supports `disabled?: boolean`.
+- **AccordionTrigger:** forwards React Native Pressable props.
+- **AccordionContent:** forwards React Native View props and animates its height.
