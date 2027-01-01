@@ -10,7 +10,7 @@ type IconProps = LucideProps & {
   as: LucideIcon
 } & React.RefAttributes<LucideIcon>
 
-function IconImpl({ as: IconComponent, className, ...props }: IconProps) {
+function IconImpl({ as: IconComponent, ...props }: IconProps) {
   return <IconComponent {...props} />
 }
 

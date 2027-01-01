@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@types/react": "catalog:react",
+    "tailwindcss": "catalog:tailwind",
     "tsdown": "catalog:dev",
     "typescript": "catalog:dev"
   },

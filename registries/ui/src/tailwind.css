@@ -101,12 +101,6 @@
 }
 
 @theme inline {
-  --font-normal: 'Geist_400Regular',
-  --font-medium: 'Geist_500Medium',
-  --font-bold: 'Geist_700Bold',
-  --font-black: 'Geist_900Black',
-
-
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

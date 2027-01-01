@@ -81,7 +81,7 @@ function Fab({
       disabled={disabled}
       {...props}
     >
-      <Icon as={icon} className={cn(fabIconVariants({ variant, size }))} />
+      <Icon as={icon} className={fabIconVariants({ variant, size })} />
     </TouchableOpacity>
   )
 }

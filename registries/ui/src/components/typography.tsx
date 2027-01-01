@@ -4,7 +4,7 @@ import { cn } from '@tiesen/lib/utils'
 import { cva } from 'cva'
 
 const typographyVariants = cva({
-  base: 'font-normal text-base',
+  base: 'text-base font-normal',
   variants: {
     variant: {
       h1: 'scroll-m-20 text-4xl font-extrabold tracking-tight text-balance',
