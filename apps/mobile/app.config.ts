@@ -28,7 +28,7 @@ export default ({ config }: ConfigContext) =>
     },
 
     android: {
-      package: `com.${name}.mobile`,
+      package: `com.${appName}.mobile`,
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
         monochromeImage: './assets/adaptive-icon-monochrome.png',
@@ -38,7 +38,7 @@ export default ({ config }: ConfigContext) =>
     },
 
     ios: {
-      bundleIdentifier: `com.${name}.mobile`,
+      bundleIdentifier: `com.${appName}.mobile`,
       icon: {
         light: './assets/icon-light.png',
         dark: './assets/icon-dark.png',
