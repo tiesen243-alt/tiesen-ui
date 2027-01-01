@@ -24,9 +24,12 @@ Exports `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogH
 
 ## API References
 
-- **AlertDialog:** `open?: boolean` and `onOpenChange(open)`.
-- **AlertDialogTrigger:** accepts Button props and opens the dialog.
-- **AlertDialogContent:** accepts View props and supports accessibility role and labelled-by props.
-- **AlertDialogHeader / Footer:** accept View props.
-- **AlertDialogTitle / Description:** accept Typography props.
-- **AlertDialogAction / Close:** accept Button props and close the dialog when pressed.
+| API | Type | Description |
+| --- | --- | --- |
+| `AlertDialog.open` | `boolean` | Controls whether the dialog is visible. |
+| `AlertDialog.onOpenChange` | `(open: boolean) => void` | Called when the dialog requests an open-state change. |
+| `AlertDialogTrigger` | Button props | Accepts Button props and opens the dialog. |
+| `AlertDialogContent` | React Native `View` props | Accepts View props and accessibility role and labelled-by props. |
+| `AlertDialogHeader`, `AlertDialogFooter` | React Native `View` props | Layout containers for the dialog. |
+| `AlertDialogTitle`, `AlertDialogDescription` | Typography props | Accept Typography props for dialog text. |
+| `AlertDialogAction`, `AlertDialogClose` | Button props | Accept Button props and close the dialog when pressed. |
