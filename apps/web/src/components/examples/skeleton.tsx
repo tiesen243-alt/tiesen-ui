@@ -1,5 +1,3 @@
-'use client'
-
 import { Skeleton } from '@tiesen/ui/components/skeleton'
 
 export default function SkeletonShowcase() {

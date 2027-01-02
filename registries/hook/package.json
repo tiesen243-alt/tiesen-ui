@@ -21,8 +21,7 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "cn": "^0.5.2",
-    "effect": "catalog:"
+    "@tiesen/lib": "workspace:"
   },
   "devDependencies": {
     "@types/node": "catalog:dev",

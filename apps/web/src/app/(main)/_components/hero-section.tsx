@@ -122,7 +122,7 @@ export function HeroSection() {
 
           <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
             <Link
-              href='/docs/installation'
+              href='/docs'
               className='group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90'
             >
               Get started

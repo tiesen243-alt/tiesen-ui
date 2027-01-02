@@ -1,5 +1,3 @@
-'use client'
-
 import { toast } from '@tiesen/ui/components/toast'
 import { Button } from '@tiesen/ui/shadcn/button'
 
@@ -59,15 +57,8 @@ export default function ToastShowcase() {
       .catch(() => undefined)
   }
 
-  const showStack = () => {
-    variants.forEach(({ action }, index) => {
-      window.setTimeout(action, index * 150)
-    })
-  }
-
   return (
     <div className='flex w-full flex-col gap-8 p-4'>
-      {/* Variants */}
       <section className='flex flex-col gap-3'>
         <div>
           <h2 className='text-lg font-semibold'>Variants</h2>
@@ -85,7 +76,6 @@ export default function ToastShowcase() {
         </div>
       </section>
 
-      {/* Action */}
       <section className='flex flex-col gap-3'>
         <div>
           <h2 className='text-lg font-semibold'>Actions</h2>
@@ -122,7 +112,6 @@ export default function ToastShowcase() {
         </div>
       </section>
 
-      {/* Loading */}
       <section className='flex flex-col gap-3'>
         <div>
           <h2 className='text-lg font-semibold'>Loading</h2>
@@ -150,34 +139,6 @@ export default function ToastShowcase() {
             }
           >
             Loading state
-          </Button>
-        </div>
-      </section>
-
-      {/* Stacking */}
-      <section className='flex flex-col gap-3'>
-        <div>
-          <h2 className='text-lg font-semibold'>Stacking</h2>
-          <p className='text-sm text-muted-foreground'>
-            Multiple notifications displayed simultaneously.
-          </p>
-        </div>
-
-        <div className='flex flex-wrap gap-2'>
-          <Button onClick={showStack}>Show multiple toasts</Button>
-
-          <Button
-            variant='outline'
-            onClick={() => {
-              for (let i = 1; i <= 5; i++) {
-                window.setTimeout(
-                  () => toast.show(`Notification #${i}`),
-                  i * 100
-                )
-              }
-            }}
-          >
-            Show numbered toasts
           </Button>
         </div>
       </section>

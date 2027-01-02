@@ -84,25 +84,25 @@ function ToastList({ position }: { position: ToastPosition }) {
         <ToastPrimitive.Content
           data-slot='toast-content'
           className={cn(
-            'flex items-center justify-between gap-2 overflow-hidden p-3',
+            'flex items-start justify-between gap-2 overflow-hidden p-3',
             'group-data-[type=info]/toast:text-blue-600 dark:group-data-[type=info]/toast:text-blue-400',
             'group-data-[type=warning]/toast:text-yellow-600 dark:group-data-[type=warning]/toast:text-yellow-400',
             'group-data-[type=success]/toast:text-green-600 dark:group-data-[type=success]/toast:text-green-400',
             'group-data-[type=error]/toast:text-red-600 dark:group-data-[type=error]/toast:text-red-400',
-            '[&:has([data-slot=toast-action])_[data-slot=toast-close]]:hidden [&:has([data-slot=toast-title])_[data-slot=toast-icon]]:mt-0.5 [&:has([data-slot=toast-title])_[data-slot=toast-icon]]:self-start'
+            '[&:has([data-slot=toast-action])_[data-slot=toast-close]]:hidden [&:has([data-slot=toast-title])_[data-slot=toast-icon]]:mt-0.5'
           )}
         >
           {Icon && (
             <Icon
               data-slot='toast-icon'
-              className='size-4 shrink-0 text-current group-data-[type=loading]/toast:animate-spin'
+              className='mt-1 size-4 shrink-0 text-current group-data-[type=loading]/toast:animate-spin'
               aria-hidden='true'
             />
           )}
 
           <div
             data-slot='toast-content-container'
-            className='flex flex-1 flex-col items-start gap-1'
+            className='flex min-h-6 flex-1 flex-col items-start justify-center gap-1'
           >
             <ToastPrimitive.Title
               data-slot='toast-title'

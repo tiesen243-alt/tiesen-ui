@@ -56,5 +56,15 @@ export default {
         },
       ],
     },
+    {
+      name: 'example-use-form',
+      type: 'registry:example',
+      files: [
+        {
+          type: 'registry:example',
+          path: 'src/components/examples/use-form.tsx',
+        },
+      ],
+    },
   ],
 } satisfies Registry

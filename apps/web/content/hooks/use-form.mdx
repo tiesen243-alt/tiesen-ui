@@ -1,0 +1,251 @@
+---
+title: useForm
+description: Lightweight form state hook with Standard Schema validation, accessible field props, and async submission handling.
+tags: [hook, form, validation, standard-schema, react]
+---
+
+`useForm` manages form values, validation issues, pending state, submission results, and errors with an external store backed by `useSyncExternalStore`. It supports any [Standard Schema V1](https://standardschema.dev/) validator (such as Zod, Valibot, or ArkType) as well as custom async or sync validator functions.
+
+## Preview
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value='Preview'>
+    <PreviewComponent comp='example-use-form' />
+  </Tab>
+  <Tab value='Code'>
+    <ComponentSource comp='example-use-form' />
+  </Tab>
+</Tabs>
+
+## Install
+
+`hook-use-form` depends on `lib-standard-schema`, which the shadcn CLI installs automatically.
+
+<InstallComponent comp='hook-use-form' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='hook-use-form' />
+
+## Usage
+
+### With a Standard Schema validator
+
+Pass a schema object that implements Standard Schema V1, such as a Zod schema, and render fields with `form.Field`.
+
+```tsx
+import { useForm } from '@/hooks/use-form'
+import * as z from 'zod'
+
+const schema = z.object({
+  email: z.email('Enter a valid email address.'),
+  password: z.string().min(8, 'Password must be at least 8 characters.'),
+})
+
+export function SignInForm() {
+  const form = useForm({
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+    schema,
+    onSubmit: async (values) => {
+      const response = await fetch('/api/sign-in', {
+        method: 'POST',
+        body: JSON.stringify(values),
+      })
+
+      if (!response.ok) throw new Error('Invalid email or password.')
+      return response.json()
+    },
+    onSuccess: (data) => {
+      console.log('Signed in:', data)
+    },
+    onError: (error) => {
+      if (!error.issues) console.error(error.message)
+    },
+  })
+
+  return (
+    <form id={form.id} onSubmit={form.handleSubmit} noValidate>
+      <form.Field
+        name='email'
+        render={({ field, meta }) => (
+          <div>
+            <label htmlFor={field.id}>Email</label>
+            <input {...field} type='email' />
+            <p id={meta.descriptionId}>Enter your account email.</p>
+            {meta.errors.length > 0 && (
+              <p id={meta.errorId} role='alert'>
+                {meta.errors[0]?.message}
+              </p>
+            )}
+          </div>
+        )}
+      />
+
+      <form.Field
+        name='password'
+        render={({ field, meta }) => (
+          <div>
+            <label htmlFor={field.id}>Password</label>
+            <input {...field} type='password' />
+            {meta.errors.length > 0 && (
+              <p id={meta.errorId} role='alert'>
+                {meta.errors[0]?.message}
+              </p>
+            )}
+          </div>
+        )}
+      />
+
+      <button type='submit' disabled={form.state.isPending}>
+        {form.state.isPending ? 'Signing in...' : 'Sign in'}
+      </button>
+      <button type='button' onClick={form.reset}>
+        Reset
+      </button>
+    </form>
+  )
+}
+```
+
+### Checkboxes, number inputs, and custom controls
+
+`field.onChange` accepts either a DOM change event (`HTMLInputElement`, `HTMLTextAreaElement`, or `HTMLSelectElement`) or a direct value matching the field type:
+
+- Checkbox inputs read `target.checked`.
+- Number inputs read `target.valueAsNumber` (falling back to `0` when `NaN`).
+- Other text inputs, textareas, and selects read `target.value`.
+- Custom components can call `field.onChange(nextValue)` directly.
+
+For native checkboxes, bind `checked` instead of spreading `value`:
+
+```tsx
+<form.Field
+  name='rememberMe'
+  render={({ field, meta }) => (
+    <label htmlFor={field.id}>
+      <input
+        type='checkbox'
+        id={field.id}
+        name={field.name}
+        form={field.form}
+        checked={field.value}
+        onChange={field.onChange}
+        onBlur={field.onBlur}
+        aria-describedby={field['aria-describedby']}
+        aria-invalid={field['aria-invalid']}
+      />
+      Remember me
+      {meta.errors.length > 0 && (
+        <span id={meta.errorId}>{meta.errors[0]?.message}</span>
+      )}
+    </label>
+  )}
+/>
+```
+
+### With a custom validator function
+
+Instead of a schema object, `schema` can be a synchronous or asynchronous function that returns a `StandardSchemaV1.Result<TValues>`:
+
+```tsx
+const form = useForm({
+  defaultValues: { username: '' },
+  schema: (values) => {
+    if (values.username.trim().length < 3) {
+      return {
+        issues: [
+          {
+            message: 'Username must be at least 3 characters.',
+            path: ['username'],
+          },
+        ],
+      }
+    }
+
+    return { value: { username: values.username.trim() } }
+  },
+  onSubmit: (values) => console.log(values),
+})
+```
+
+### Handling validation vs. submission errors
+
+When validation fails, `form.state.error` contains `message: 'Validation failed'` and an `issues` array mapped to individual fields by the first segment of each issue's `path`. When `onSubmit` throws an error, `form.state.error.issues` is `undefined`, so you can distinguish field errors from form-level request errors:
+
+```tsx
+{form.state.error && !form.state.error.issues && (
+  <p role='alert'>{form.state.error.message}</p>
+)}
+```
+
+## API References
+
+### useForm options
+
+| Option          | Type                                                                       | Description                                                                   |
+| --------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `defaultValues` | `TValues`                                                                  | Initial field values and the values restored when `reset()` is called.        |
+| `schema`        | `StandardSchemaV1 \| ((values: TValues) => TResults \| Promise<TResults>)` | Optional Standard Schema V1 validator or custom validator function.           |
+| `onSubmit`      | `(data: TValues) => TData \| Promise<TData>`                               | Called with validated values on submit. Its return value is saved in `state.data`. |
+| `onSuccess`     | `(data: TData) => void \| Promise<void>`                                   | Optional callback invoked after `onSubmit` resolves.                          |
+| `onError`       | `(error: TError) => void \| Promise<void>`                                 | Optional callback invoked when validation or `onSubmit` throws.               |
+
+### Return value
+
+| Property       | Type                                         | Description                                                        |
+| -------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| `id`           | `string`                                     | Stable generated form ID suitable for `<form id={form.id}>`.       |
+| `Field`        | `FormFieldComponent<TValues>`                | Scoped component for rendering a single typed field.               |
+| `handleSubmit` | `(event?: React.SubmitEvent) => void`        | Submit handler that prevents default, validates, and runs `onSubmit`. |
+| `state`        | `FormSnapshot<TValues, TData, TError>`       | Current form snapshot containing `values`, `data`, `error`, and `isPending`. |
+| `reset`        | `() => void`                                 | Resets values to `defaultValues` and clears `data`, `error`, and `isPending`. |
+
+### state (`FormSnapshot`)
+
+| Property    | Type            | Description                                              |
+| ----------- | --------------- | -------------------------------------------------------- |
+| `values`    | `TValues`       | Current values for all fields.                           |
+| `data`      | `TData \| null` | Value returned by the last successful `onSubmit` call.   |
+| `error`     | `TError \| null` | Last validation or submission error, or `null`.         |
+| `isPending` | `boolean`       | `true` while validation and `onSubmit` are executing.    |
+
+### error (`FormError`)
+
+| Property  | Type                                | Description                                                       |
+| --------- | ----------------------------------- | ----------------------------------------------------------------- |
+| `message` | `string \| null`                    | Error message from the thrown `Error` or `'Validation failed'`.   |
+| `issues`  | `StandardSchemaV1.Issue[] \| undefined` | Validation issues when schema validation failed.              |
+
+### Field props
+
+| Prop     | Type                                           | Description                                                  |
+| -------- | ---------------------------------------------- | ------------------------------------------------------------ |
+| `name`   | `TName extends keyof TValues`                  | Key of the field in `defaultValues`.                         |
+| `render` | `({ field, meta }) => React.ReactNode`         | Render prop receiving control bindings and field metadata.   |
+
+### `field` argument
+
+| Property           | Type                                                                                                 | Description                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `id`               | `string`                                                                                             | Unique input ID to pair with `<label htmlFor={field.id}>`.                    |
+| `name`             | `TName`                                                                                              | Field name matching the key in `defaultValues`.                               |
+| `value`            | `TValues[TName]`                                                                                     | Current field value.                                                          |
+| `onChange`         | `(params: ChangeEvent<HTMLInputElement \| HTMLTextAreaElement \| HTMLSelectElement> \| TValue) => void` | Updates the field value and clears existing issues for that field.          |
+| `onBlur`           | `() => void`                                                                                         | Validates the current form values and updates issues or transformed field value. |
+| `form`             | `string`                                                                                             | Generated form identifier attribute.                                          |
+| `aria-describedby` | `string`                                                                                             | References `meta.descriptionId`, plus `meta.errorId` when errors are present. |
+| `aria-invalid`     | `boolean`                                                                                            | `true` when the field has at least one validation issue.                      |
+
+### `meta` argument
+
+| Property        | Type                       | Description                                                |
+| --------------- | -------------------------- | ---------------------------------------------------------- |
+| `descriptionId` | `string`                   | ID to assign to the field's helper description element.    |
+| `errorId`       | `string`                   | ID to assign to the field's error message element.         |
+| `errors`        | `StandardSchemaV1.Issue[]` | Validation issues matching this field's top-level key.     |
+| `isPending`     | `boolean`                  | Mirrors `form.state.isPending`.                            |

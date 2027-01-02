@@ -73,8 +73,7 @@
       "name": "@tiesen/hook",
       "version": "0.0.1",
       "dependencies": {
-        "cn": "^0.5.2",
-        "effect": "catalog:",
+        "@tiesen/lib": "workspace:",
       },
       "devDependencies": {
         "@types/node": "catalog:dev",
