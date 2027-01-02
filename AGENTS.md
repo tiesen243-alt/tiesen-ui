@@ -30,6 +30,7 @@ This repository is a Bun workspace managed by Turborepo. It contains the public 
 - Group imports with a blank line between external/package imports and project-local imports. Use the configured aliases and package exports instead of deep relative paths across packages.
 - Prefer React/React Native primitives already used in the relevant package, semantic/accessibility props, and small focused components. Keep platform-specific code in its platform package; do not import native implementation into web UI or vice versa.
 - Follow nearby files for naming: kebab-case filenames, PascalCase components/types, camelCase values/functions, and uppercase constants for stable module-level data.
+- Always import Lucide icons (`lucide-react` / `lucide-react-native`) using the `Icon` suffix (e.g., `CheckIcon` instead of `Check`).
 - MDX uses standard Markdown headings, fenced code blocks with language identifiers, and project MDX components for registry installation, source, and previews. Match the surrounding registry docs' heading order and frontmatter.
 
 ## Required checks after every task

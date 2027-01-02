@@ -2,7 +2,7 @@ import { Badge } from '@tiesen/ui/shadcn/badge'
 import { Button } from '@tiesen/ui/shadcn/button'
 import { Card } from '@tiesen/ui/shadcn/card'
 import { Separator } from '@tiesen/ui/shadcn/separator'
-import { ArrowRight, Check, Terminal } from 'lucide-react'
+import { ArrowRightIcon, CheckIcon, TerminalIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { PackageCommand } from '@/components/registry'
@@ -38,7 +38,7 @@ export function QuickstartSection() {
               <div className='pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/10 blur-3xl' />
               <div className='relative'>
                 <div className='flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm'>
-                  <Terminal className='size-5' />
+                  <TerminalIcon className='size-5' />
                 </div>
                 <p className='mt-8 text-xs font-semibold tracking-[0.18em] text-primary'>
                   READY WHEN YOU ARE
@@ -57,7 +57,7 @@ export function QuickstartSection() {
                   className='group mt-7 h-auto px-0 text-sm font-semibold text-primary'
                 >
                   Read the getting started guide
-                  <ArrowRight
+                  <ArrowRightIcon
                     data-icon='inline-end'
                     className='transition-transform group-hover:translate-x-0.5'
                   />
@@ -108,7 +108,7 @@ export function QuickstartSection() {
               <Separator className='my-6' />
 
               <div className='flex items-center gap-2 text-xs text-muted-foreground'>
-                <Check className='size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400' />
+                <CheckIcon className='size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400' />
                 <span>Installed files become part of your source code.</span>
               </div>
             </div>

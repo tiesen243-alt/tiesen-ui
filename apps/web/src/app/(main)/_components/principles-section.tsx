@@ -6,29 +6,34 @@ import {
   CardHeader,
   CardTitle,
 } from '@tiesen/ui/shadcn/card'
-import { Code2, GitBranch, Layers, SlidersHorizontal } from 'lucide-react'
+import {
+  Code2Icon,
+  GitBranchIcon,
+  LayersIcon,
+  SlidersHorizontalIcon,
+} from 'lucide-react'
 
 const principles = [
   {
-    icon: Code2,
+    icon: Code2Icon,
     title: 'Own the source',
     description:
       'Registry items are copied into your project. Read the implementation, change it, and keep it for as long as you need.',
   },
   {
-    icon: Layers,
+    icon: LayersIcon,
     title: 'Compose freely',
     description:
       'Small, focused building blocks are designed to work with your existing app instead of introducing another black box.',
   },
   {
-    icon: SlidersHorizontal,
+    icon: SlidersHorizontalIcon,
     title: 'Make it yours',
     description:
       'Adjust the markup, styles, behavior, and API to match your product. The source is yours to shape.',
   },
   {
-    icon: GitBranch,
+    icon: GitBranchIcon,
     title: 'Built for your stack',
     description:
       'Choose web components, native primitives, hooks, or shared TypeScript utilities without changing the way you work.',

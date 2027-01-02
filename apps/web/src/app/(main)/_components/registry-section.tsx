@@ -1,19 +1,18 @@
-import { Badge } from '@tiesen/ui/shadcn/badge'
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from '@tiesen/ui/shadcn/card'
+import { cn } from 'cn'
 import {
-  ArrowUpRight,
-  Braces,
-  Layers3,
-  Smartphone,
-  Webhook,
+  ArrowUpRightIcon,
+  BracesIcon,
+  Layers3Icon,
+  SmartphoneIcon,
+  WebhookIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -24,10 +23,9 @@ const registries = [
     description:
       'Composable React components for polished interfaces, styled with Tailwind CSS.',
     href: '/docs/ui',
-    icon: Layers3,
+    icon: Layers3Icon,
     accent: 'from-blue-500/15 via-indigo-500/10 to-transparent',
     iconClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-    items: ['Toast', 'Skeleton', 'Typography', 'Open Graph'],
     stack: 'React · Tailwind CSS',
   },
   {
@@ -36,10 +34,9 @@ const registries = [
     description:
       'Native-first interface primitives for iOS and Android, styled with Uniwind.',
     href: '/docs/native',
-    icon: Smartphone,
+    icon: SmartphoneIcon,
     accent: 'from-violet-500/15 via-fuchsia-500/10 to-transparent',
     iconClass: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
-    items: ['Button', 'Bottom Sheet', 'Field', 'Toast'],
     stack: 'React Native · Uniwind',
   },
   {
@@ -48,10 +45,9 @@ const registries = [
     description:
       'Lightweight React hooks for form state, validation, and lifecycle effects.',
     href: '/docs/hooks',
-    icon: Webhook,
+    icon: WebhookIcon,
     accent: 'from-amber-500/15 via-orange-500/10 to-transparent',
     iconClass: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    items: ['useForm', 'Standard Schema'],
     stack: 'React · TypeScript',
   },
   {
@@ -60,10 +56,9 @@ const registries = [
     description:
       'Small TypeScript utilities for shared application logic and everyday workflows.',
     href: '/docs/lib',
-    icon: Braces,
+    icon: BracesIcon,
     accent: 'from-emerald-500/15 via-teal-500/10 to-transparent',
     iconClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    items: ['Environment', 'Date helpers', 'Safe context', 'Identifiers'],
     stack: 'TypeScript',
   },
 ]
@@ -76,20 +71,29 @@ function RegistryCard({ registry }: { registry: (typeof registries)[number] }) {
       href={registry.href}
       className='group block h-full rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
     >
-      <Card className='relative h-full min-h-72 gap-6 rounded-2xl py-6 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-primary/5 group-hover:ring-primary/30'>
+      <Card className='relative h-full min-h-72 gap-6 rounded-2xl py-6 transition duration-300 group-hover:shadow-xl group-hover:shadow-primary/5 group-hover:ring-primary/30'>
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b ${registry.accent} opacity-80`}
+          className={cn(
+            'pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b opacity-80',
+            registry.accent
+          )}
         />
 
         <CardHeader className='relative px-6'>
-          <div
-            className={`mb-4 flex size-11 items-center justify-center rounded-xl ${registry.iconClass}`}
-          >
-            <Icon className='size-5' />
+          <div className='mb-4 flex items-center gap-4'>
+            <div
+              className={cn(
+                'flex size-11 items-center justify-center rounded-xl',
+                registry.iconClass
+              )}
+            >
+              <Icon className='size-5' />
+            </div>
+            <p className='text-[10px] font-semibold tracking-[0.18em] text-muted-foreground'>
+              {registry.eyebrow}
+            </p>
           </div>
-          <p className='text-[10px] font-semibold tracking-[0.18em] text-muted-foreground'>
-            {registry.eyebrow}
-          </p>
+
           <CardTitle className='text-2xl font-semibold tracking-tight'>
             {registry.name}
           </CardTitle>
@@ -98,24 +102,10 @@ function RegistryCard({ registry }: { registry: (typeof registries)[number] }) {
           </CardDescription>
           <CardAction>
             <span className='flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition group-hover:border-primary/30 group-hover:bg-primary group-hover:text-primary-foreground'>
-              <ArrowUpRight className='size-4' />
+              <ArrowUpRightIcon className='size-4' />
             </span>
           </CardAction>
         </CardHeader>
-
-        <CardContent className='relative mt-auto px-6'>
-          <div className='flex flex-wrap gap-1.5'>
-            {registry.items.map((item) => (
-              <Badge
-                key={item}
-                variant='outline'
-                className='rounded-md bg-background/70 text-[11px] font-normal text-muted-foreground'
-              >
-                {item}
-              </Badge>
-            ))}
-          </div>
-        </CardContent>
 
         <CardFooter className='relative bg-transparent px-6 py-4 text-xs font-medium text-muted-foreground'>
           {registry.stack}
