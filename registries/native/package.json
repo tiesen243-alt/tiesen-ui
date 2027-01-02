@@ -23,6 +23,7 @@
   "dependencies": {
     "@tiesen/lib": "workspace:*",
     "@tiesen/ui": "workspace:*",
+    "cn": "catalog:",
     "cva": "catalog:",
     "lucide-react-native": "catalog:"
   },

@@ -1,7 +1,7 @@
 import '@/globals.css'
 
-import { cn } from '@tiesen/lib/utils'
 import { ToastProvider } from '@tiesen/ui/components/toast'
+import { cn } from 'cn'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import { Geist, Geist_Mono } from 'next/font/google'
 

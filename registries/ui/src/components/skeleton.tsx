@@ -1,8 +1,7 @@
 import type { VariantProps } from 'cva'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
-
-import { cn } from '@/lib/utils'
 
 const skeletonVariants = cva({
   base: "relative block overflow-hidden rounded-sm before:inline-block before:content-['\\a0']",

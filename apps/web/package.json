@@ -16,6 +16,7 @@
     "@tiesen/lib": "workspace:",
     "@tiesen/native": "workspace:",
     "@tiesen/ui": "workspace:",
+    "cn": "catalog:",
     "fumadocs-core": "^17.0.9",
     "fumadocs-mdx": "^16.1.7",
     "fumadocs-ui": "^17.0.9",

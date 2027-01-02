@@ -1,3 +1,11 @@
+import { Badge } from '@tiesen/ui/shadcn/badge'
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@tiesen/ui/shadcn/card'
 import { Code2, GitBranch, Layers, SlidersHorizontal } from 'lucide-react'
 
 const principles = [
@@ -23,7 +31,7 @@ const principles = [
     icon: GitBranch,
     title: 'Built for your stack',
     description:
-      'Choose web components, native primitives, or shared TypeScript utilities without changing the way you work.',
+      'Choose web components, native primitives, hooks, or shared TypeScript utilities without changing the way you work.',
   },
 ]
 
@@ -45,20 +53,29 @@ export function PrinciplesSection() {
           </p>
         </div>
 
-        <div className='mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
           {principles.map(({ icon: Icon, title, description }, index) => (
-            <div key={title} className='relative'>
-              <div className='flex size-10 items-center justify-center rounded-xl border border-border bg-background text-primary shadow-sm'>
-                <Icon className='size-[18px]' />
-              </div>
-              <p className='mt-5 text-xs font-semibold text-muted-foreground tabular-nums'>
-                0{index + 1}
-              </p>
-              <h3 className='mt-1 text-base font-semibold'>{title}</h3>
-              <p className='mt-2 text-sm leading-6 text-muted-foreground'>
-                {description}
-              </p>
-            </div>
+            <Card key={title} className='h-full py-5'>
+              <CardHeader className='px-5'>
+                <div className='mb-3 flex size-10 items-center justify-center rounded-xl border border-border bg-background text-primary shadow-sm'>
+                  <Icon className='size-4.5' />
+                </div>
+                <CardAction>
+                  <Badge
+                    variant='secondary'
+                    className='font-mono text-[11px] tabular-nums'
+                  >
+                    0{index + 1}
+                  </Badge>
+                </CardAction>
+                <CardTitle className='text-base font-semibold'>
+                  {title}
+                </CardTitle>
+                <CardDescription className='mt-1 leading-6'>
+                  {description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
           ))}
         </div>
       </div>

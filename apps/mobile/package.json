@@ -17,6 +17,7 @@
     "@tiesen/lib": "workspace:",
     "@tiesen/native": "workspace:",
     "@tiesen/ui": "workspace:",
+    "cn": "catalog:",
     "expo": "~58.1.5",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.18",

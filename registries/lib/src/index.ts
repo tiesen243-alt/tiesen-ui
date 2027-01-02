@@ -65,15 +65,4 @@ export default [
       },
     ],
   },
-  {
-    name: 'lib-utils',
-    type: 'registry:lib',
-    dependencies: ['cn'],
-    files: [
-      {
-        type: 'registry:lib',
-        path: '../../registries/lib/src/lib/utils.ts',
-      },
-    ],
-  },
 ] satisfies RegistryItem[]

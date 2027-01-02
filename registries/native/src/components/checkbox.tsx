@@ -1,12 +1,12 @@
 import type { GestureResponderEvent } from 'react-native'
 
+import { cn } from 'cn'
 import { CheckIcon, MinusIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 
 import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface CheckboxProps extends React.ComponentProps<typeof TouchableOpacity> {
   defaultValue?: boolean

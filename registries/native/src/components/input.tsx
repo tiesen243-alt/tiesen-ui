@@ -1,12 +1,12 @@
 import type { VariantProps } from 'cva'
 import type { FocusEvent } from 'react-native'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import * as React from 'react'
 import { TextInput, View } from 'react-native'
 
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 const inputVariants = cva({
   base: 'min-h-14 flex-row items-center rounded-md',

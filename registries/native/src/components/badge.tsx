@@ -1,12 +1,12 @@
 import type { VariantProps } from 'cva'
 import type { LucideIcon } from 'lucide-react-native'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import { View } from 'react-native'
 
 import { Icon } from '@/components/ui/icon'
 import { TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 const badgeVariants = cva({
   base: 'inline-flex h-8 w-fit shrink-0 flex-row items-center justify-center gap-1 overflow-hidden rounded-lg border border-transparent px-4 py-2 focus:border-ring focus:ring-3 focus:ring-ring/50',

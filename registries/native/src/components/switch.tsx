@@ -1,5 +1,6 @@
 import type { GestureResponderEvent } from 'react-native'
 
+import { cn } from 'cn'
 import * as React from 'react'
 import {
   Animated,
@@ -9,7 +10,6 @@ import {
 } from 'react-native'
 
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface SwitchProps extends React.ComponentProps<typeof TouchableOpacity> {
   defaultValue?: boolean

@@ -20,6 +20,7 @@
         "@tiesen/lib": "workspace:",
         "@tiesen/native": "workspace:",
         "@tiesen/ui": "workspace:",
+        "cn": "catalog:",
         "expo": "~58.1.5",
         "expo-constants": "~58.0.16",
         "expo-linking": "~58.0.18",
@@ -49,6 +50,7 @@
         "@tiesen/lib": "workspace:",
         "@tiesen/native": "workspace:",
         "@tiesen/ui": "workspace:",
+        "cn": "catalog:",
         "fumadocs-core": "^17.0.9",
         "fumadocs-mdx": "^16.1.7",
         "fumadocs-ui": "^17.0.9",
@@ -90,7 +92,6 @@
       "name": "@tiesen/lib",
       "version": "0.0.1",
       "dependencies": {
-        "cn": "^0.5.2",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -110,6 +111,7 @@
       "dependencies": {
         "@tiesen/lib": "workspace:*",
         "@tiesen/ui": "workspace:*",
+        "cn": "catalog:",
         "cva": "catalog:",
         "lucide-react-native": "catalog:",
       },
@@ -132,6 +134,7 @@
       "dependencies": {
         "@base-ui/react": "catalog:",
         "@tiesen/lib": "workspace:",
+        "cn": "catalog:",
         "cva": "catalog:",
         "lucide-react": "catalog:",
       },
@@ -152,6 +155,7 @@
   ],
   "catalog": {
     "@base-ui/react": "^1.10.0",
+    "cn": "^0.5.2",
     "cva": "^1.0.0-beta.12",
     "effect": "^4.2.3",
     "lucide-react": "^1.98.0",

@@ -1,11 +1,11 @@
 import type { VariantProps } from 'cva'
 import type React from 'react'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import { TouchableOpacity, View } from 'react-native'
 
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 const cardVariants = cva({
   base: 'group/card flex flex-col gap-4 overflow-hidden rounded-xl py-4',

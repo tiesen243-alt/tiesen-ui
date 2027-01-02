@@ -1,6 +1,7 @@
 import type { VariantProps } from 'cva'
 import type { LucideIcon } from 'lucide-react-native'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import {
   CircleCheckIcon,
@@ -21,7 +22,6 @@ import {
 import { Icon } from '@/components/ui/icon'
 import { Portal } from '@/components/ui/portal'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 type ToastType = 'default' | 'info' | 'warning' | 'success' | 'error'
 

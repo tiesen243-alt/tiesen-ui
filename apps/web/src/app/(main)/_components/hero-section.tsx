@@ -1,3 +1,7 @@
+import { Badge } from '@tiesen/ui/shadcn/badge'
+import { Button } from '@tiesen/ui/shadcn/button'
+import { Card, CardContent, CardFooter } from '@tiesen/ui/shadcn/card'
+import { Separator } from '@tiesen/ui/shadcn/separator'
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock'
 import {
   ArrowDown,
@@ -9,64 +13,71 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 
-function CodePreview() {
-  return (
-    <div className='relative mx-auto w-full max-w-155'>
-      <div className='absolute -inset-5 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(63,94,194,0.20),transparent_68%)] blur-2xl' />
+const SAMPLE_CODE = `import { ToastProvider } from '@/components/ui/toast'
 
-      <div className='absolute -top-5 -right-3 z-20 hidden items-center gap-2 rounded-full border border-border/80 bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex'>
-        <span className='size-2 rounded-full bg-emerald-500' />
-        Type-safe by design
-      </div>
-
-      <div className='relative overflow-hidden rounded-2xl border border-white/10 bg-[#101218] shadow-2xl shadow-black/20'>
-        <div className='flex items-center justify-between border-b border-white/10 px-4 py-3'>
-          <div className='flex items-center gap-2'>
-            <span className='size-2.5 rounded-full bg-[#ff5f57]' />
-            <span className='size-2.5 rounded-full bg-[#febc2e]' />
-            <span className='size-2.5 rounded-full bg-[#28c840]' />
-          </div>
-          <div className='flex items-center gap-2 text-[11px] text-slate-400'>
-            <Code2 className='size-3.5' />
-            components/ui/toast.tsx
-          </div>
-          <span className='rounded-md border border-white/10 px-2 py-1 text-[10px] font-medium text-slate-400'>
-            TSX
-          </span>
-        </div>
-
-        <div className='grid grid-cols-[34px_minmax(0,1fr)] gap-x-3 px-4 py-5 font-mono text-[11px] leading-6 sm:px-6 sm:text-xs'>
-          <div className='text-right text-slate-600 select-none'>
-            {Array.from({ length: 7 }, (_, i) => (
-              <div key={i}>{i + 1}</div>
-            ))}
-          </div>
-
-          <DynamicCodeBlock
-            lang='ts'
-            code={`import { ToastProvider } from '@/components/ui/toast'
-export function App() {
+export function App({ children }: React.PropsWithChildren) {
   return (
     <ToastProvider position='bottom-right'>
       {children}
     </ToastProvider>
   )
-}`}
-          />
+}`
+
+function CodePreview() {
+  return (
+    <div className='relative mx-auto w-full max-w-155 min-w-0'>
+      <div className='pointer-events-none absolute -inset-5 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(63,94,194,0.20),transparent_68%)] blur-2xl' />
+
+      <Badge
+        variant='outline'
+        className='absolute -top-4 -right-3 z-20 hidden h-auto gap-2 bg-background/90 px-3 py-1.5 text-xs font-medium shadow-lg backdrop-blur sm:inline-flex'
+      >
+        <span className='size-2 rounded-full bg-emerald-500' />
+        Type-safe by design
+      </Badge>
+
+      <Card className='relative gap-0 overflow-hidden rounded-2xl border border-white/10 bg-[#101218] py-0 text-white shadow-2xl ring-0 shadow-black/20'>
+        <div className='flex items-center justify-between gap-2 px-4 py-3'>
+          <div className='flex items-center gap-2'>
+            <span className='size-2.5 rounded-full bg-[#ff5f57]' />
+            <span className='size-2.5 rounded-full bg-[#febc2e]' />
+            <span className='size-2.5 rounded-full bg-[#28c840]' />
+          </div>
+          <div className='flex min-w-0 items-center gap-2 truncate text-[11px] text-slate-400'>
+            <Code2 className='size-3.5 shrink-0' />
+            <span className='truncate'>components/ui/toast.tsx</span>
+          </div>
+          <Badge
+            variant='outline'
+            className='border-white/10 px-2 text-[10px] text-slate-400'
+          >
+            TSX
+          </Badge>
         </div>
 
-        <div className='border-t border-white/10 bg-[#171a22] p-4 sm:p-5'>
-          <div className='mb-3 flex items-center justify-between'>
+        <Separator className='bg-white/10' />
+
+        <CardContent className='min-w-0 p-4 sm:p-5'>
+          <div className='w-full min-w-0'>
+            <DynamicCodeBlock lang='tsx' code={SAMPLE_CODE} />
+          </div>
+        </CardContent>
+
+        <CardFooter className='flex-col items-stretch gap-3 rounded-none border-t border-white/10 bg-[#171a22] p-4 sm:p-5'>
+          <div className='flex items-center justify-between gap-2'>
             <span className='text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase'>
               Component preview
             </span>
-            <span className='rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] font-medium text-emerald-300'>
+            <Badge className='bg-emerald-400/10 text-[10px] text-emerald-300'>
               Example
-            </span>
+            </Badge>
           </div>
 
-          <div className='rounded-xl border border-white/10 bg-[#20242e] p-3 shadow-xl sm:p-4'>
-            <div className='flex items-start gap-3'>
+          <Card
+            size='sm'
+            className='border border-white/10 bg-[#20242e] text-white shadow-xl ring-0'
+          >
+            <CardContent className='flex items-start gap-3'>
               <div className='flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-300'>
                 <Check className='size-4' />
               </div>
@@ -79,17 +90,20 @@ export function App() {
                 </p>
               </div>
               <span className='text-xs text-slate-500'>now</span>
-            </div>
-          </div>
-        </div>
-      </div>
+            </CardContent>
+          </Card>
+        </CardFooter>
+      </Card>
 
-      <div className='absolute -bottom-5 -left-3 z-20 hidden items-center gap-2 rounded-xl border border-border/80 bg-background/95 px-3 py-2.5 text-xs shadow-xl backdrop-blur sm:flex'>
+      <Badge
+        variant='outline'
+        className='absolute -bottom-4 -left-3 z-20 hidden h-auto gap-2 rounded-xl bg-background/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:inline-flex'
+      >
         <span className='flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary'>
           <Check className='size-3.5' />
         </span>
-        <span className='font-medium'>Your code. Your rules.</span>
-      </div>
+        Your code. Your rules.
+      </Badge>
     </div>
   )
 }
@@ -101,11 +115,14 @@ export function HeroSection() {
       <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_45%,transparent)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent_88%)] bg-size-[64px_64px]' />
 
       <div className='container mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-8 lg:py-28'>
-        <div className='relative z-10 max-w-2xl'>
-          <div className='mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-primary'>
-            <Sparkles className='size-3.5' />
+        <div className='relative z-10 max-w-2xl min-w-0'>
+          <Badge
+            variant='outline'
+            className='mb-6 h-auto gap-1.5 border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold tracking-wide text-primary'
+          >
+            <Sparkles data-icon='inline-start' />
             SOURCE-FIRST COMPONENT REGISTRY
-          </div>
+          </Badge>
 
           <h1 className='text-4xl font-semibold tracking-[-0.055em] text-balance sm:text-5xl lg:text-[4.35rem] lg:leading-[1.05]'>
             Build with the source.
@@ -121,20 +138,31 @@ export function HeroSection() {
           </p>
 
           <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
-            <Link
-              href='/docs'
-              className='group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90'
+            <Button
+              size='lg'
+              nativeButton={false}
+              render={<Link href='/docs' />}
+              className='group h-11 px-5 font-semibold shadow-sm'
             >
               Get started
-              <ArrowRight className='size-4 transition-transform group-hover:translate-x-0.5' />
-            </Link>
-            <Link
-              href='/docs/ui'
-              className='inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background/80 px-5 text-sm font-semibold transition hover:bg-muted'
+              <ArrowRight
+                data-icon='inline-end'
+                className='transition-transform group-hover:translate-x-0.5'
+              />
+            </Button>
+            <Button
+              variant='outline'
+              size='lg'
+              nativeButton={false}
+              render={<Link href='/docs/ui' />}
+              className='h-11 bg-background/80 px-5 font-semibold'
             >
               Explore the registry
-              <ArrowUpRight className='size-4 text-muted-foreground' />
-            </Link>
+              <ArrowUpRight
+                data-icon='inline-end'
+                className='text-muted-foreground'
+              />
+            </Button>
           </div>
 
           <div className='mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground'>
@@ -153,19 +181,24 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className='relative py-4 sm:px-4'>
+        <div className='relative min-w-0 py-4 sm:px-4'>
           <CodePreview />
         </div>
       </div>
 
-      <div className='container mx-auto flex max-w-7xl justify-center pb-7 text-muted-foreground'>
-        <a
-          href='#registries'
-          className='inline-flex items-center gap-2 text-xs font-medium transition hover:text-foreground'
+      <div className='container mx-auto flex max-w-7xl justify-center pb-7'>
+        <Button
+          variant='ghost'
+          size='sm'
+          nativeButton={false}
+          render={
+            <a href='#registries' aria-label='Explore what you can build' />
+          }
+          className='text-xs text-muted-foreground hover:text-foreground'
         >
           Explore what you can build
-          <ArrowDown className='size-3.5' />
-        </a>
+          <ArrowDown data-icon='inline-end' />
+        </Button>
       </div>
     </section>
   )

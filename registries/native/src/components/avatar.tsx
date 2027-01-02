@@ -1,8 +1,8 @@
+import { cn } from 'cn'
 import * as React from 'react'
 import { Image, View } from 'react-native'
 
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 const AVATAR_SIZES = {
   sm: 'size-8',

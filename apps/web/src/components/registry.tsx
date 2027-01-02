@@ -44,13 +44,15 @@ const items = [
 
 function PackageCommand({ cmd }: { cmd: string }) {
   return (
-    <Tabs items={items.map((i) => i.key)}>
-      {items.map((item) => (
-        <Tab key={item.key} value={item.key}>
-          <DynamicCodeBlock lang='sh' code={`${item.cmd} ${cmd}`} />
-        </Tab>
-      ))}
-    </Tabs>
+    <div className='w-full max-w-full min-w-0'>
+      <Tabs items={items.map((i) => i.key)}>
+        {items.map((item) => (
+          <Tab key={item.key} value={item.key} className='min-w-0'>
+            <DynamicCodeBlock lang='sh' code={`${item.cmd} ${cmd}`} />
+          </Tab>
+        ))}
+      </Tabs>
+    </div>
   )
 }
 

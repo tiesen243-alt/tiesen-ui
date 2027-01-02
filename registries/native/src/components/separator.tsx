@@ -1,6 +1,5 @@
+import { cn } from 'cn'
 import { View } from 'react-native'
-
-import { cn } from '@/lib/utils'
 
 function Separator({
   orientation = 'horizontal',

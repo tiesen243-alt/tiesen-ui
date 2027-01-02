@@ -1,5 +1,6 @@
 import type { GestureResponderEvent } from 'react-native'
 
+import { cn } from 'cn'
 import { CheckIcon, ChevronDownIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { ScrollView, View } from 'react-native'
@@ -15,7 +16,6 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Separator } from '@/components/ui/separator'
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 type SelectType = 'single' | 'multiple'
 

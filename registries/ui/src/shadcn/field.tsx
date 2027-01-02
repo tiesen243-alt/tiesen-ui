@@ -1,9 +1,9 @@
 import type { VariantProps } from 'cva'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import { useMemo } from 'react'
 
-import { cn } from '@/lib/utils'
 import { Label } from '@/shadcn/label'
 import { Separator } from '@/shadcn/separator'
 

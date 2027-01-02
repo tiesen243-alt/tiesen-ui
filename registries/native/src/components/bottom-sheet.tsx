@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import * as React from 'react'
 import {
   Animated,
@@ -13,7 +14,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Button } from '@/components/ui/button'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface BottomSheetContextValue {
   onOpenChange: (open: boolean) => void

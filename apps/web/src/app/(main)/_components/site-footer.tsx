@@ -1,9 +1,10 @@
 import Link from 'next/link'
 
 const footerLinks = [
-  { label: 'Documentation', href: '/docs/installation' },
+  { label: 'Documentation', href: '/docs' },
   { label: 'UI', href: '/docs/ui' },
   { label: 'Native', href: '/docs/native' },
+  { label: 'Hooks', href: '/docs/hooks' },
   { label: 'Lib', href: '/docs/lib' },
 ]
 
@@ -34,17 +35,6 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
-
-        {/* <Link */}
-        {/*   href='https://github.com/tiesen243-alt/tiesen-ui' */}
-        {/*   target='_blank' */}
-        {/*   rel='noreferrer' */}
-        {/*   className='inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition hover:text-foreground' */}
-        {/* > */}
-        {/*   <Github className='size-3.5' /> */}
-        {/*   GitHub */}
-        {/*   <ArrowUpRight className='size-3' /> */}
-        {/* </Link> */}
       </div>
     </footer>
   )

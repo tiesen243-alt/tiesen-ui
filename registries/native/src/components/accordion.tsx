@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { ChevronDownIcon } from 'lucide-react-native'
 import * as React from 'react'
 import {
@@ -10,7 +11,6 @@ import {
 
 import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 type AccordionType = 'single' | 'multiple'
 type AccordionValue = string | string[]

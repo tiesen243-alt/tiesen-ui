@@ -1,10 +1,9 @@
 import type { VariantProps } from 'cva'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import * as React from 'react'
 import { Text } from 'react-native'
-
-import { cn } from '@/lib/utils'
 
 const TypographyContext = React.createContext('')
 

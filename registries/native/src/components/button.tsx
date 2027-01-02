@@ -2,13 +2,13 @@ import type { VariantProps } from 'cva'
 import type { LucideIcon } from 'lucide-react-native'
 import type { GestureResponderEvent } from 'react-native'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import * as React from 'react'
 import { Animated, TouchableOpacity, useAnimatedValue } from 'react-native'
 
 import { Icon } from '@/components/ui/icon'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 const buttonVariants = cva({
   base: 'group/button inline-flex shrink-0 flex-row items-center justify-center gap-2 border border-transparent outline-none select-none focus:border-ring focus:ring-3 focus:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',

@@ -1,10 +1,10 @@
 import type { LucideIcon, LucideProps } from 'lucide-react-native'
 
+import { cn } from 'cn'
 import * as React from 'react'
 import { withUniwind } from 'uniwind'
 
 import { TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 type IconProps = LucideProps & {
   as: LucideIcon

@@ -1,12 +1,12 @@
 import type { VariantProps } from 'cva'
 
+import { cn } from 'cn'
 import { cva } from 'cva'
 import * as React from 'react'
 import { View } from 'react-native'
 
 import { Separator } from '@/components/ui/separator'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface FieldContextValue {
   disabled: boolean
@@ -253,12 +253,7 @@ interface FieldErrorProps extends React.ComponentProps<typeof View> {
   errors?: ({ message?: string } | undefined)[]
 }
 
-function FieldError({
-  className,
-  children,
-  errors,
-  ...props
-}: FieldErrorProps) {
+function FieldError({ children, errors, ...props }: FieldErrorProps) {
   const content = React.useMemo(() => {
     if (children) {
       if (typeof children === 'string' || typeof children === 'number') {
@@ -315,7 +310,6 @@ function FieldError({
       data-slot='field-error'
       accessibilityRole='alert'
       accessibilityLiveRegion='polite'
-      className={cn(className)}
       {...props}
     >
       {content}

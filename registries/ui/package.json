@@ -28,6 +28,7 @@
   "dependencies": {
     "@base-ui/react": "catalog:",
     "@tiesen/lib": "workspace:",
+    "cn": "catalog:",
     "cva": "catalog:",
     "lucide-react": "catalog:"
   },

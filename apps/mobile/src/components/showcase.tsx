@@ -1,5 +1,5 @@
-import { cn } from '@tiesen/lib/utils'
 import { Typography } from '@tiesen/native/components/typography'
+import { cn } from 'cn'
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 

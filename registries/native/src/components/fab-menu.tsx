@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native'
 
+import { cn } from 'cn'
 import { PlusIcon, XIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
@@ -7,7 +8,6 @@ import { TouchableOpacity, View } from 'react-native'
 import { Fab } from '@/components/ui/fab'
 import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface FabMenuContextValue {
   open: boolean

@@ -25,7 +25,6 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "cn": "^0.5.2",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import {
   CalendarIcon,
   ChevronLeftIcon,
@@ -31,7 +32,6 @@ import {
   isBeforeDay,
   isSameDay,
 } from '@/lib/date-fns'
-import { cn } from '@/lib/utils'
 
 type DatePickerValue = Date | DateRange | undefined
 type DatePickerMode = 'date' | 'time' | 'datetime' | 'date-range'

@@ -1,9 +1,9 @@
+import { cn } from 'cn'
 import * as React from 'react'
 import { Modal, View } from 'react-native'
 
 import { Button } from '@/components/ui/button'
 import { Typography, TypographyContext } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
 
 interface AlertDialogContextValue {
   open: boolean
