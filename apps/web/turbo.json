@@ -10,8 +10,12 @@
       "dependsOn": ["build:registry"],
       "outputs": ["public/r/**"]
     },
-    "build": {
+    "build:path": {
       "dependsOn": ["build:shadcn"],
+      "outputs": ["public/r/**"]
+    },
+    "build": {
+      "dependsOn": ["build:path"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
