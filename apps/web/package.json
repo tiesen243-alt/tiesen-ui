@@ -12,6 +12,7 @@
     "typecheck": "bun check"
   },
   "dependencies": {
+    "@tiesen/hook": "workspace:",
     "@tiesen/lib": "workspace:",
     "@tiesen/native": "workspace:",
     "@tiesen/ui": "workspace:",

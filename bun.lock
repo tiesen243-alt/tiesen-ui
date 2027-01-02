@@ -45,6 +45,7 @@
       "name": "@tiesen/web",
       "version": "0.0.1",
       "dependencies": {
+        "@tiesen/hook": "workspace:",
         "@tiesen/lib": "workspace:",
         "@tiesen/native": "workspace:",
         "@tiesen/ui": "workspace:",
@@ -66,6 +67,24 @@
         "@types/react-dom": "catalog:react",
         "tailwindcss": "catalog:tailwind",
         "typescript": "catalog:dev",
+      },
+    },
+    "registries/hook": {
+      "name": "@tiesen/hook",
+      "version": "0.0.1",
+      "dependencies": {
+        "cn": "^0.5.2",
+        "effect": "catalog:",
+      },
+      "devDependencies": {
+        "@types/node": "catalog:dev",
+        "@types/react": "catalog:react",
+        "shadcn": "catalog:dev",
+        "tsdown": "catalog:dev",
+        "typescript": "catalog:dev",
+      },
+      "peerDependencies": {
+        "react": "catalog:react",
       },
     },
     "registries/lib": {
@@ -776,6 +795,8 @@
     "@tailwindcss/oxide-win32-x64-msvc": ["@tailwindcss/oxide-win32-x64-msvc@4.3.3", "", { "os": "win32", "cpu": "x64" }, "sha512-yJ0pwIVc/nYeGoV02WtsN8KYyLQv7kyI2wDnkezyJlGGjkd4QLwDGAwl47YpPJeuI0M0ObaXGSPjvWDPeTPggw=="],
 
     "@tailwindcss/turbopack": ["@tailwindcss/turbopack@4.3.5", "", { "dependencies": { "@alloc/quick-lru": "^5.2.0", "@tailwindcss/node": "4.3.5", "@tailwindcss/oxide": "4.3.5", "tailwindcss": "4.3.5" } }, "sha512-0f0rOTyz4yGtPzpSiIP3ppAaYtMnQbGnEsHPGK4Yy8wNbE4xZWlNPjWtD6oyXvQZTg2N0XF4BZEhfsgvJe889g=="],
+
+    "@tiesen/hook": ["@tiesen/hook@workspace:registries/hook"],
 
     "@tiesen/lib": ["@tiesen/lib@workspace:registries/lib"],
 

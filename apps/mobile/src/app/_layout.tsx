@@ -12,7 +12,6 @@ import { PortalHost, PortalProvider } from '@tiesen/native/components/portal'
 import { Toaster } from '@tiesen/native/components/toast'
 import { ThemeProvider, SplashScreen } from 'expo-router'
 import { NativeTabs } from 'expo-router/native-tabs'
-import { LucideProvider } from 'lucide-react-native'
 import { useEffect } from 'react'
 import { StatusBar } from 'react-native'
 import { Uniwind } from 'uniwind'
@@ -91,12 +90,9 @@ export default function Root() {
   return (
     <ThemeProvider value={theme}>
       <PortalProvider>
-        <LucideProvider color={theme.colors.text} size={16}>
-          <App />
+        <App />
 
-          <Toaster />
-        </LucideProvider>
-
+        <Toaster />
         <PortalHost />
       </PortalProvider>
 

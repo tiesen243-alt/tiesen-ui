@@ -10,8 +10,13 @@ const ROOT = process.cwd()
 const SOURCE = join(ROOT, 'src', source)
 const OUTPUT = join(ROOT, 'src/index.ts')
 
-const type = registry === 'lib' ? 'registry:lib' : 'registry:ui'
-const destination = registry === 'lib' ? 'lib' : 'components'
+const CONFIG = {
+  hook: { type: 'registry:hook', destination: 'hooks' },
+  lib: { type: 'registry:lib', destination: 'lib' },
+  native: { type: 'registry:ui', destination: 'components' },
+  ui: { type: 'registry:ui', destination: 'components' },
+} as const
+const { type, destination } = CONFIG[registry as keyof typeof CONFIG]
 
 async function getFiles(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true })
