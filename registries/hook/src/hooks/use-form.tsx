@@ -87,7 +87,6 @@ function createFormStore<TValues, TData, TError extends FormError>(
 
     update: (updater) => {
       const nextSnapshot = updater(snapshot)
-
       if (Object.is(snapshot, nextSnapshot)) return
 
       snapshot = nextSnapshot
@@ -152,18 +151,14 @@ function FormField<
       if (typeof param === 'object' && 'target' in param) {
         const target = param.target as HTMLInputElement
 
-        if (target.type === 'checkbox') {
+        if (target.type === 'checkbox')
           newValue = target.checked as TValues[TName]
-        } else if (target.type === 'number') {
+        else if (target.type === 'number')
           newValue = (
             Number.isNaN(target.valueAsNumber) ? 0 : target.valueAsNumber
           ) as TValues[TName]
-        } else {
-          newValue = target.value as TValues[TName]
-        }
-      } else {
-        newValue = param
-      }
+        else newValue = target.value as TValues[TName]
+      } else newValue = param
 
       store.update((current) => {
         const issues = current.error?.issues?.filter(
@@ -172,16 +167,10 @@ function FormField<
 
         return {
           ...current,
-          values: {
-            ...current.values,
-            [name]: newValue,
-          },
+          values: { ...current.values, [name]: newValue },
           error:
             current.error && issues
-              ? {
-                  ...current.error,
-                  issues,
-                }
+              ? { ...current.error, issues }
               : current.error,
         }
       })
@@ -199,10 +188,7 @@ function FormField<
 
         store.update((current) => ({
           ...current,
-          values: {
-            ...current.values,
-            [name]: result[name],
-          },
+          values: { ...current.values, [name]: result[name] },
         }))
       } catch (error) {
         if (!(error instanceof ValidationError)) return
@@ -255,7 +241,7 @@ export function useForm<
   schema?:
     | StandardSchemaV1
     | ((values: TValues) => TResults | Promise<TResults>)
-  onSubmit: (data: TValues) => TData | Promise<TData>
+  onSubmit: (data: TValues, event?: React.SubmitEvent) => TData | Promise<TData>
   onSuccess?: (data: TData) => void | Promise<void>
   onError?: (error: TError) => void | Promise<void>
 }): {
@@ -266,7 +252,6 @@ export function useForm<
   reset: () => void
 } {
   const { defaultValues, schema, onSubmit, onSuccess, onError } = props
-
   const formId = React.useId()
 
   // oxlint-disable-next-line react/hook-use-state
@@ -289,9 +274,8 @@ export function useForm<
           ? await schema['~standard'].validate(values)
           : await schema(values)
 
-      if ('issues' in result && result.issues) {
+      if ('issues' in result && result.issues)
         throw new ValidationError(result.issues)
-      }
 
       return ('value' in result ? result.value : result) as TValues
     },
@@ -315,18 +299,10 @@ export function useForm<
           const { values } = store.getSnapshot()
           const validValues = await validate(values)
 
-          store.update((current) => ({
-            ...current,
-            values: validValues,
-          }))
+          store.update((current) => ({ ...current, values: validValues }))
+          const result = await onSubmit(validValues, event)
 
-          const result = await onSubmit(validValues)
-
-          store.update((current) => ({
-            ...current,
-            data: result ?? null,
-          }))
-
+          store.update((current) => ({ ...current, data: result ?? null }))
           await onSuccess?.(result)
         } catch (error) {
           const formError = {
@@ -336,11 +312,7 @@ export function useForm<
               error instanceof ValidationError ? [...error.issues] : undefined,
           } as TError
 
-          store.update((current) => ({
-            ...current,
-            error: formError,
-          }))
-
+          store.update((current) => ({ ...current, error: formError }))
           await onError?.(formError)
         }
       }
@@ -373,13 +345,7 @@ export function useForm<
   }, [defaultValues, store])
 
   return React.useMemo(
-    () => ({
-      id: `form-${formId}`,
-      Field,
-      handleSubmit,
-      state,
-      reset,
-    }),
+    () => ({ id: `form-${formId}`, Field, handleSubmit, state, reset }),
     [formId, Field, handleSubmit, state, reset]
   )
 }

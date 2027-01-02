@@ -1,6 +1,7 @@
 import { useForm } from '@tiesen/hook/use-form'
 import { toast } from '@tiesen/ui/components/toast'
 import { Button } from '@tiesen/ui/shadcn/button'
+import { Checkbox } from '@tiesen/ui/shadcn/checkbox'
 import {
   Field,
   FieldContent,
@@ -12,7 +13,6 @@ import {
   FieldSet,
 } from '@tiesen/ui/shadcn/field'
 import { Input } from '@tiesen/ui/shadcn/input'
-import { LoaderCircleIcon } from 'lucide-react'
 import * as z from 'zod'
 
 const signInSchema = z.object({
@@ -26,12 +26,10 @@ function simulateSignIn(values: z.infer<typeof signInSchema>) {
   return new Promise<{ email: string; rememberMe: boolean }>(
     (resolve, reject) => {
       window.setTimeout(() => {
-        if (values.email === 'error@example.com') {
-          reject(
+        if (values.email === 'error@example.com')
+          return reject(
             new Error('Invalid email or password. Try a different email.')
           )
-          return
-        }
 
         resolve({
           email: values.email,
@@ -44,18 +42,14 @@ function simulateSignIn(values: z.infer<typeof signInSchema>) {
 
 export default function UseFormShowcase() {
   const form = useForm({
-    defaultValues: {
-      email: '',
-      password: '',
-      rememberMe: false,
-    },
+    defaultValues: { email: '', password: '', rememberMe: false },
     schema: signInSchema,
     onSubmit: simulateSignIn,
     onSuccess: (data) => {
       toast.success('Signed in', {
         description: (
-          <pre className='mt-1 w-full overflow-x-auto rounded-sm bg-background p-2 font-mono text-xs'>
-            {JSON.stringify(data, null, 2)}
+          <pre className='w-70 overflow-x-auto rounded-sm bg-background p-1 font-mono text-xs'>
+            {JSON.stringify(data, null, 4)}
           </pre>
         ),
       })
@@ -126,22 +120,15 @@ export default function UseFormShowcase() {
 
             <form.Field
               name='rememberMe'
-              render={({ field, meta }) => (
+              render={({ field: { value, onChange, ...field }, meta }) => (
                 <Field
                   orientation='horizontal'
                   data-invalid={meta.errors.length > 0}
                 >
-                  <input
-                    type='checkbox'
-                    id={field.id}
-                    name={field.name}
-                    form={field.form}
-                    checked={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    aria-describedby={field['aria-describedby']}
-                    aria-invalid={field['aria-invalid']}
-                    className='size-4 shrink-0 rounded border border-input accent-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50'
+                  <Checkbox
+                    {...field}
+                    checked={value}
+                    onCheckedChange={(checked) => onChange(checked)}
                   />
                   <FieldContent>
                     <FieldLabel htmlFor={field.id}>Remember me</FieldLabel>
@@ -160,19 +147,13 @@ export default function UseFormShowcase() {
 
             <Field orientation='horizontal'>
               <Button type='submit' className='flex-1'>
-                {form.state.isPending ? (
-                  <>
-                    <LoaderCircleIcon
-                      className='animate-spin'
-                      data-icon='inline-start'
-                    />
-                    Signing in...
-                  </>
-                ) : (
-                  'Sign in'
-                )}
+                {form.state.isPending ? 'Signing in...' : 'Sign in'}
               </Button>
-              <Button type='button' variant='outline' onClick={form.reset}>
+              <Button
+                type='button'
+                variant='outline'
+                onClick={() => form.reset()}
+              >
                 Reset
               </Button>
             </Field>
