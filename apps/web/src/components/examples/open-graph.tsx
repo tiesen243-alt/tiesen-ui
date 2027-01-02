@@ -5,13 +5,14 @@ import * as React from 'react'
 
 import { appName } from '@/lib/shared'
 
+const caption = getBaseUrl().replace(/^https?:\/\//u, '')
 const EXAMPLES = [
   {
     name: 'Default',
     appName,
     title: 'Open Graph Demo',
     description: 'A simple example demonstrating the Open Graph component.',
-    caption: getBaseUrl(),
+    caption,
     logo: (
       <Image
         src='/icon-512.png'
@@ -27,7 +28,7 @@ const EXAMPLES = [
     appName,
     title: 'Open Graph Demo',
     description: 'A simple example demonstrating the Open Graph component.',
-    caption: getBaseUrl(),
+    caption,
     image:
       'https://1.gravatar.com/avatar/48b8ec4ce6c85e06c11bda4381a3ac6cb8161a23e5ea540544c809063090815d?size=400',
     logo: (
@@ -43,7 +44,7 @@ const EXAMPLES = [
   {
     name: 'Image only',
     image: 'https://tiesen.id.vn/assets/logotype.png',
-    caption: getBaseUrl(),
+    caption,
   },
 ] as const
 

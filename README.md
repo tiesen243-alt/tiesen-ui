@@ -1,14 +1,8 @@
 # Tiesen UI
 
-> Source-first building blocks for React, React Native, and TypeScript.
-
 Tiesen UI is an evolving collection of reusable interface components and developer utilities for modern application development. It is distributed through a shadcn-compatible registry workflow, so you can add only what you need and keep the implementation directly in your own codebase.
 
 Rather than treating components as a black box, Tiesen UI gives you source code you can read, adapt, extend, and maintain alongside your application.
-
-**Website:** [ui.tiesen.id.vn](https://ui.tiesen.id.vn)  
-**Documentation:** [Installation guide](https://ui.tiesen.id.vn/docs/installation)  
-**Issues:** [GitHub Issues](https://github.com/tiesen243-alt/tiesen-ui/issues)
 
 ## Why source-first?
 
@@ -75,15 +69,15 @@ bun run start
 
 Run these commands from the repository root:
 
-| Command | Description |
-| --- | --- |
-| `bun run build` | Build workspace packages and applications that define a build task. |
-| `bun run typecheck` | Run TypeScript checks across the workspace. |
-| `bun run lint` | Check the codebase with Oxlint. |
-| `bun run lint:fix` | Apply available Oxlint fixes. |
-| `bun run format` | Check formatting with Oxfmt. |
-| `bun run format:fix` | Format supported files with Oxfmt. |
-| `bun run clean` | Remove generated build artifacts and workspace caches. |
+| Command              | Description                                                         |
+| -------------------- | ------------------------------------------------------------------- |
+| `bun run build`      | Build workspace packages and applications that define a build task. |
+| `bun run typecheck`  | Run TypeScript checks across the workspace.                         |
+| `bun run lint`       | Check the codebase with Oxlint.                                     |
+| `bun run lint:fix`   | Apply available Oxlint fixes.                                       |
+| `bun run format`     | Check formatting with Oxfmt.                                        |
+| `bun run format:fix` | Format supported files with Oxfmt.                                  |
+| `bun run clean`      | Remove generated build artifacts and workspace caches.              |
 
 ## Contributing
 
