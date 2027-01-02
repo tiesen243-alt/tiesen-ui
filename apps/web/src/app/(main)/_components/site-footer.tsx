@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Copyright } from '@/app/(main)/_components/copytight'
+import { Copyright } from '@/app/(main)/_components/copyright'
 
 const footerLinks = [
   { label: 'Documentation', href: '/docs' },
