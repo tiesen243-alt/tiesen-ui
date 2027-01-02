@@ -17,11 +17,7 @@ const nextConfig = {
   },
 
   images: {
-    localPatterns: [
-      {
-        pathname: '/api/og',
-      },
-    ],
+    unoptimized: true,
   },
 
   rewrites() {

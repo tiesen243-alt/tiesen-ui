@@ -2,7 +2,7 @@ import { Skeleton } from '@tiesen/ui/components/skeleton'
 
 export default function SkeletonShowcase() {
   return (
-    <div className='flex w-full flex-col gap-8 p-4'>
+    <>
       <section className='flex flex-col gap-3'>
         <div>
           <h2 className='text-lg font-semibold'>Shapes</h2>
@@ -34,6 +34,6 @@ export default function SkeletonShowcase() {
         <Skeleton animation='shimmer' className='h-4 w-4/5' />
         <Skeleton animation='solid' className='h-4 w-3/5' />
       </section>
-    </div>
+    </>
   )
 }

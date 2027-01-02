@@ -153,6 +153,20 @@ export default [
     ],
   },
   {
+    name: 'native-field',
+    type: 'registry:ui',
+    registryDependencies: [
+      `${getBaseUrl()}/r/native-separator.json`,
+      `${getBaseUrl()}/r/native-typography.json`,
+    ],
+    files: [
+      {
+        type: 'registry:ui',
+        path: '../../registries/native/src/components/field.tsx',
+      },
+    ],
+  },
+  {
     name: 'native-icon',
     type: 'registry:ui',
     registryDependencies: [`${getBaseUrl()}/r/native-typography.json`],

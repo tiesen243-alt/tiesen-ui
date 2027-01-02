@@ -1,14 +1,15 @@
 import type { Registry } from 'shadcn/schema'
 
-import manifest from '@public/manifest.json' with { type: 'json' }
 import hookRegistry from '@tiesen/hook/registry'
 import { getBaseUrl } from '@tiesen/lib'
 import libRegistry from '@tiesen/lib/registry'
 import nativeRegistry from '@tiesen/native/registry'
 import uiRegistry from '@tiesen/ui/registry'
 
+import { appName } from '@/lib/shared'
+
 export default {
-  name: manifest.name,
+  name: appName,
   homepage: getBaseUrl(),
   items: [
     ...hookRegistry,

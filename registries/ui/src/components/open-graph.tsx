@@ -1,4 +1,4 @@
-interface OpenGraphProps {
+interface OpenGraphProps extends React.ComponentProps<'div'> {
   appName?: string
   logo?: React.ReactNode
   title?: string
@@ -8,7 +8,6 @@ interface OpenGraphProps {
   primaryColor?: string
   secondaryColor?: string
   corner?: { margin?: number; length?: number; strokeWidth?: number }
-  style?: React.CSSProperties
 }
 
 function OpenGraph({
@@ -35,6 +34,7 @@ function OpenGraph({
 
   return (
     <div
+      data-slot='open-graph'
       style={{
         position: 'relative',
         width: '1200px',
@@ -48,8 +48,10 @@ function OpenGraph({
         gap: '2.5rem',
         ...props.style,
       }}
+      {...props}
     >
       <div
+        data-slot='open-graph-pattern'
         style={{
           position: 'absolute',
           width: '100%',
@@ -71,6 +73,7 @@ function OpenGraph({
       />
 
       <Corner
+        data-slot='open-graph-corner-tl'
         corner={corner}
         color={secondaryColor}
         position={{ top: corner.margin, left: corner.margin }}
@@ -78,6 +81,7 @@ function OpenGraph({
       />
 
       <Corner
+        data-slot='open-graph-corner-tr'
         corner={corner}
         color={secondaryColor}
         position={{ top: corner.margin, right: corner.margin }}
@@ -85,6 +89,7 @@ function OpenGraph({
       />
 
       <Corner
+        data-slot='open-graph-corner-bl'
         corner={corner}
         color={secondaryColor}
         position={{ bottom: corner.margin, left: corner.margin }}
@@ -92,6 +97,7 @@ function OpenGraph({
       />
 
       <Corner
+        data-slot='open-graph-corner-br'
         corner={corner}
         color={secondaryColor}
         position={{ bottom: corner.margin, right: corner.margin }}
@@ -99,6 +105,7 @@ function OpenGraph({
       />
 
       <div
+        data-slot='open-graph-content'
         style={{
           flex: 1,
           display: isImageOnly ? 'none' : 'flex',
@@ -107,7 +114,10 @@ function OpenGraph({
           height: '100%',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div
+          data-slot='open-graph-logo'
+          style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}
+        >
           {props.logo && (
             <div
               style={{
@@ -126,6 +136,7 @@ function OpenGraph({
           )}
 
           <h2
+            data-slot='open-graph-app-name'
             style={{
               fontSize: '1.5rem',
               fontWeight: 600,
@@ -140,6 +151,7 @@ function OpenGraph({
         </div>
 
         <div
+          data-slot='open-graph-header'
           className='line-clamp-2'
           style={{
             flex: 1,
@@ -151,6 +163,7 @@ function OpenGraph({
           }}
         >
           <h1
+            data-slot='open-graph-title'
             style={{
               textAlign: props.image ? 'left' : 'center',
               fontSize: '3.75rem',
@@ -164,6 +177,7 @@ function OpenGraph({
           </h1>
 
           <p
+            data-slot='open-graph-description'
             style={{
               textAlign: props.image ? 'left' : 'center',
               fontSize: '1.875rem',
@@ -180,6 +194,7 @@ function OpenGraph({
 
       {props.image && (
         <div
+          data-slot='open-graph-image'
           style={{
             flexShrink: 0,
             display: 'flex',
@@ -204,6 +219,7 @@ function OpenGraph({
       )}
 
       <div
+        data-slot='open-graph-caption'
         style={{
           display: 'flex',
           position: 'absolute',

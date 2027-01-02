@@ -58,7 +58,7 @@ export default function ToastShowcase() {
   }
 
   return (
-    <div className='flex w-full flex-col gap-8 p-4'>
+    <>
       <section className='flex flex-col gap-3'>
         <div>
           <h2 className='text-lg font-semibold'>Variants</h2>
@@ -142,6 +142,6 @@ export default function ToastShowcase() {
           </Button>
         </div>
       </section>
-    </div>
+    </>
   )
 }

@@ -1,12 +1,12 @@
 import type { NextRequest } from 'next/server'
 
-import manifest from '@public/manifest.json' with { type: 'json' }
 import { OpenGraph } from '@tiesen/ui/components/open-graph'
 import { ImageResponse } from 'next/og'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
 import { createMetadata } from '@/lib/create-metadata'
+import { appName } from '@/lib/shared'
 
 const meta = createMetadata()
 
@@ -31,7 +31,7 @@ export const GET = async (request: NextRequest) => {
           alt={title}
         />
       }
-      appName={manifest.name}
+      appName={appName}
       title={title}
       description={description}
       image={image}

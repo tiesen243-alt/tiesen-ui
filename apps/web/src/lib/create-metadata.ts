@@ -1,7 +1,8 @@
 import type { Metadata as NextMetadata } from 'next'
 
-import manifest from '@public/manifest.json' with { type: 'json' }
 import { getBaseUrl } from '@tiesen/lib'
+
+import { appDescription, appName } from '@/lib/shared'
 
 export interface Metadata extends NextMetadata {
   title?: string
@@ -11,10 +12,8 @@ export interface Metadata extends NextMetadata {
 export function createMetadata(override: Metadata = {}): Metadata {
   const baseUrl = getBaseUrl()
 
-  const title = override.title
-    ? `${override.title} | ${manifest.name}`
-    : manifest.name
-  const description = override.description ?? manifest.description
+  const title = override.title ? `${override.title} | ${appName}` : appName
+  const description = override.description ?? appDescription
   const url = override.openGraph?.url
     ? `${baseUrl}${override.openGraph.url}`
     : baseUrl
@@ -22,7 +21,7 @@ export function createMetadata(override: Metadata = {}): Metadata {
   return {
     ...override,
     metadataBase: new URL(baseUrl),
-    applicationName: manifest.name,
+    applicationName: appName,
     title,
     description,
     authors: { name: 'Tiesen', url: getBaseUrl() },
@@ -47,7 +46,7 @@ export function createMetadata(override: Metadata = {}): Metadata {
       ...override.openGraph,
       title,
       description,
-      siteName: manifest.name,
+      siteName: appName,
       url,
     },
     twitter: {

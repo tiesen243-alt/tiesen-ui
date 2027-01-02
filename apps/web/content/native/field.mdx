@@ -1,0 +1,119 @@
+---
+title: Field
+description: Composable form field primitives for React Native labels, descriptions, errors, separators, and field sets.
+tags: [field, native, form, validation, accessibility]
+---
+
+Composable form field primitives for React Native labels, descriptions, errors, separators, and field sets.
+
+## Install
+
+`native-field` depends on `native-separator` and `native-typography`, which the shadcn CLI installs automatically.
+
+<InstallComponent comp='native-field' />
+
+### Manual
+
+Copy and paste the following code into your project.
+
+<ComponentSource comp='native-field' />
+
+## Usage
+
+Compose `FieldSet`, `FieldGroup`, and `Field` around any React Native input control to keep labels, descriptions, separators, and validation errors consistent.
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+} from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
+
+export function ProfileForm() {
+  return (
+    <FieldSet>
+      <FieldLegend>Profile</FieldLegend>
+      <FieldDescription>
+        Update the details shown to your workspace.
+      </FieldDescription>
+
+      <FieldGroup>
+        <Field invalid>
+          <FieldLabel>Email</FieldLabel>
+          <Input variant='outlined' placeholder='ada@example.com' />
+          <FieldError errors={[{ message: 'Enter a valid email address.' }]} />
+        </Field>
+
+        <FieldSeparator>Preferences</FieldSeparator>
+
+        <Field orientation='horizontal'>
+          <FieldContent>
+            <FieldTitle>
+              <FieldLabel>Notifications</FieldLabel>
+            </FieldTitle>
+            <FieldDescription>
+              Receive updates when teammates mention you.
+            </FieldDescription>
+          </FieldContent>
+          <Switch defaultValue />
+        </Field>
+      </FieldGroup>
+    </FieldSet>
+  )
+}
+```
+
+Exports `Field`, `FieldContent`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldLabel`, `FieldLegend`, `FieldSeparator`, `FieldSet`, `FieldTitle`, and `fieldVariants`.
+
+## API References
+
+### Field
+
+| Prop          | Type                         | Description                                                                  |
+| ------------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| `orientation` | `'vertical' \| 'horizontal'` | Arranges field label, control, and helper content. Defaults to `'vertical'`. |
+| `invalid`     | `boolean`                    | Marks the field invalid and propagates destructive styling to label/title.   |
+| `disabled`    | `boolean`                    | Disables pointer interaction and propagates disabled state via context.      |
+| View props    | `ViewProps`                  | React Native `View` props forwarded to the container.                        |
+
+### FieldSet
+
+| Prop       | Type        | Description                                                               |
+| ---------- | ----------- | ------------------------------------------------------------------------- |
+| `disabled` | `boolean`   | Dims the group, disables pointer events, and propagates disabled context. |
+| View props | `ViewProps` | React Native `View` props forwarded to the container.                     |
+
+### FieldLegend
+
+| Prop             | Type                               | Description                                                  |
+| ---------------- | ---------------------------------- | ------------------------------------------------------------ |
+| `variant`        | `'legend' \| 'label'`              | Visual scale for the legend heading. Defaults to `'legend'`. |
+| Typography props | `Omit<TypographyProps, 'variant'>` | Forwarded to the underlying `Typography` component.          |
+
+### FieldError
+
+| Prop       | Type                                    | Description                                                                       |
+| ---------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| `errors`   | `({ message?: string } \| undefined)[]` | Deduplicates errors by message and renders a single message or a bulleted list.   |
+| `children` | `ReactNode`                             | Custom error content rendered in place of `errors`.                               |
+| View props | `ViewProps`                             | Forwarded to the wrapper with `accessibilityRole='alert'` and polite live region. |
+
+### Layout and text sections
+
+| Component          | Base component | Description                                                                          |
+| ------------------ | -------------- | ------------------------------------------------------------------------------------ |
+| `FieldGroup`       | `View`         | Vertical stack for grouping multiple `Field` rows.                                   |
+| `FieldContent`     | `View`         | Flexible container for label/title and description inside horizontal fields.         |
+| `FieldLabel`       | `Typography`   | Field label that switches to destructive color when inside an invalid `Field`.       |
+| `FieldTitle`       | `View`         | Horizontal row applying label typography and invalid color via `TypographyContext`.  |
+| `FieldDescription` | `Typography`   | Muted supporting text rendered beneath labels or controls.                           |
+| `FieldSeparator`   | `View`         | Horizontal `Separator` with optional centered label rendered between two flex lines. |

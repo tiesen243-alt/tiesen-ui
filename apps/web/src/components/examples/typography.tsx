@@ -30,13 +30,13 @@ const samples = [
 
 export default function TypographyShowcase() {
   return (
-    <div className='flex w-full flex-col gap-5 p-4'>
+    <>
       {samples.map(({ variant, label, text }) => (
         <section key={variant} className='flex flex-col gap-2'>
           <p className='text-xs font-medium text-muted-foreground'>{label}</p>
           <Typography variant={variant}>{text}</Typography>
         </section>
       ))}
-    </div>
+    </>
   )
 }

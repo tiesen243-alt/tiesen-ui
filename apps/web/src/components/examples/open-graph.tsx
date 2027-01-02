@@ -1,41 +1,100 @@
+import { getBaseUrl } from '@tiesen/lib'
+import { OpenGraph } from '@tiesen/ui/components/open-graph'
 import Image from 'next/image'
+import * as React from 'react'
 
-export default function OpenGraphDemo() {
-  const title = 'Open Graph Demo'
-  const description = 'A simple example demonstrating the Open Graph component.'
-  const dsada = [
-    {
-      name: 'Default',
-      title,
-      description,
-    },
-    {
-      name: 'With Image',
-      title,
-      description,
-      image:
-        'https://2.gravatar.com/avatar/48b8ec4ce6c85e06c11bda4381a3ac6cb8161a23e5ea540544c809063090815d?size=400',
-    },
-    {
-      name: 'Image only',
-      image: 'https://tiesen.id.vn/assets/logotype.png',
-    },
-  ]
+import { appName } from '@/lib/shared'
+
+const EXAMPLES = [
+  {
+    name: 'Default',
+    appName,
+    title: 'Open Graph Demo',
+    description: 'A simple example demonstrating the Open Graph component.',
+    caption: getBaseUrl(),
+    logo: (
+      <Image
+        src='/icon-512.png'
+        alt={appName}
+        width={52}
+        height={52}
+        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+      />
+    ),
+  },
+  {
+    name: 'With image',
+    appName,
+    title: 'Open Graph Demo',
+    description: 'A simple example demonstrating the Open Graph component.',
+    caption: getBaseUrl(),
+    image:
+      'https://1.gravatar.com/avatar/48b8ec4ce6c85e06c11bda4381a3ac6cb8161a23e5ea540544c809063090815d?size=400',
+    logo: (
+      <Image
+        src='/icon-512.png'
+        alt='Tiesen UI'
+        width={52}
+        height={52}
+        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+      />
+    ),
+  },
+  {
+    name: 'Image only',
+    image: 'https://tiesen.id.vn/assets/logotype.png',
+    caption: getBaseUrl(),
+  },
+] as const
+
+function ScaledPreview({ children }: Readonly<{ children: React.ReactNode }>) {
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const [scale, setScale] = React.useState(0.5)
+
+  React.useEffect(() => {
+    const node = containerRef.current
+    if (!node) return
+
+    const updateScale = () => {
+      setScale(Math.min(node.clientWidth / 1200, 1))
+    }
+
+    updateScale()
+
+    const observer = new ResizeObserver(updateScale)
+    observer.observe(node)
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <ul className='flex w-full flex-col gap-4 p-4'>
-      {dsada.map((props) => (
-        <li key={props.name}>
-          <p className='mb-2 text-lg font-semibold'>{props.name}</p>
+    <div
+      ref={containerRef}
+      className='relative aspect-1200/630 w-full overflow-hidden rounded-lg border border-border bg-black'
+    >
+      <div
+        className='origin-top-left'
+        style={{
+          width: 1200,
+          height: 630,
+          transform: `scale(${scale})`,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
 
-          <Image
-            src={`/api/og?title=${encodeURIComponent(props.title ?? '')}&description=${encodeURIComponent(props.description ?? '')}&image=${encodeURIComponent(props.image ?? '')}`}
-            alt={props.title ?? 'Open Graph Image'}
-            width={1200}
-            height={630}
-            loading='eager'
-            className='border'
-          />
+export default function OpenGraphDemo() {
+  return (
+    <ul className='flex w-full flex-col gap-6 p-4'>
+      {EXAMPLES.map(({ name, ...props }) => (
+        <li key={name} className='flex flex-col gap-2'>
+          <p className='text-lg font-semibold'>{name}</p>
+          <ScaledPreview>
+            <OpenGraph {...props} />
+          </ScaledPreview>
         </li>
       ))}
     </ul>

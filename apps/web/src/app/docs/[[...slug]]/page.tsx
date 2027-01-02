@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import manifest from '@public/manifest.json' with { type: 'json' }
 import { getBaseUrl } from '@tiesen/lib'
 import {
   DocsBody,
@@ -15,7 +14,7 @@ import { notFound } from 'next/navigation'
 
 import { getMDXComponents } from '@/components/mdx'
 import { createMetadata } from '@/lib/create-metadata'
-import { gitConfig } from '@/lib/shared'
+import { appName, gitConfig } from '@/lib/shared'
 import { source } from '@/lib/source'
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
@@ -40,7 +39,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     },
     publisher: {
       '@type': 'Organization',
-      name: manifest.name,
+      name: appName,
       logo: {
         '@type': 'ImageObject',
         url: `${getBaseUrl()}/icon-512.png`,

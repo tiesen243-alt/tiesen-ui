@@ -64,102 +64,100 @@ export default function UseFormShowcase() {
   })
 
   return (
-    <div className='mx-auto w-full max-w-md p-4'>
-      <form
-        id={form.id}
-        onSubmit={form.handleSubmit}
-        noValidate
-        className='rounded-xl border border-border bg-card p-6 shadow-xs'
-      >
-        <FieldSet disabled={form.state.isPending}>
-          <FieldLegend>Sign in</FieldLegend>
-          <FieldDescription>
-            Enter your account credentials. Use{' '}
-            <code className='font-mono text-xs'>error@example.com</code> to
-            simulate a failed request.
-          </FieldDescription>
+    <form
+      id={form.id}
+      onSubmit={form.handleSubmit}
+      noValidate
+      className='rounded-xl border border-border bg-card p-6 shadow-xs'
+    >
+      <FieldSet disabled={form.state.isPending}>
+        <FieldLegend>Sign in</FieldLegend>
+        <FieldDescription>
+          Enter your account credentials. Use{' '}
+          <code className='font-mono text-xs'>error@example.com</code> to
+          simulate a failed request.
+        </FieldDescription>
 
-          <FieldGroup>
-            <form.Field
-              name='email'
-              render={({ field, meta }) => (
-                <Field data-invalid={meta.errors.length > 0}>
-                  <FieldLabel htmlFor={field.id}>Email</FieldLabel>
-                  <Input
-                    {...field}
-                    type='email'
-                    autoComplete='email'
-                    placeholder='you@example.com'
-                  />
-                  <FieldDescription id={meta.descriptionId}>
-                    We&apos;ll use this email to identify your account.
-                  </FieldDescription>
-                  <FieldError id={meta.errorId} errors={meta.errors} />
-                </Field>
-              )}
-            />
-
-            <form.Field
-              name='password'
-              render={({ field, meta }) => (
-                <Field data-invalid={meta.errors.length > 0}>
-                  <FieldLabel htmlFor={field.id}>Password</FieldLabel>
-                  <Input
-                    {...field}
-                    type='password'
-                    autoComplete='current-password'
-                    placeholder='••••••••'
-                  />
-                  <FieldDescription id={meta.descriptionId}>
-                    Must be at least 8 characters.
-                  </FieldDescription>
-                  <FieldError id={meta.errorId} errors={meta.errors} />
-                </Field>
-              )}
-            />
-
-            <form.Field
-              name='rememberMe'
-              render={({ field: { value, onChange, ...field }, meta }) => (
-                <Field
-                  orientation='horizontal'
-                  data-invalid={meta.errors.length > 0}
-                >
-                  <Checkbox
-                    {...field}
-                    checked={value}
-                    onCheckedChange={(checked) => onChange(checked)}
-                  />
-                  <FieldContent>
-                    <FieldLabel htmlFor={field.id}>Remember me</FieldLabel>
-                    <FieldDescription id={meta.descriptionId}>
-                      Keep this device signed in for 30 days.
-                    </FieldDescription>
-                    <FieldError id={meta.errorId} errors={meta.errors} />
-                  </FieldContent>
-                </Field>
-              )}
-            />
-
-            {form.state.error && !form.state.error.issues && (
-              <FieldError>{form.state.error.message}</FieldError>
+        <FieldGroup>
+          <form.Field
+            name='email'
+            render={({ field, meta }) => (
+              <Field data-invalid={meta.errors.length > 0}>
+                <FieldLabel htmlFor={field.id}>Email</FieldLabel>
+                <Input
+                  {...field}
+                  type='email'
+                  autoComplete='email'
+                  placeholder='you@example.com'
+                />
+                <FieldDescription id={meta.descriptionId}>
+                  We&apos;ll use this email to identify your account.
+                </FieldDescription>
+                <FieldError id={meta.errorId} errors={meta.errors} />
+              </Field>
             )}
+          />
 
-            <Field orientation='horizontal'>
-              <Button type='submit' className='flex-1'>
-                {form.state.isPending ? 'Signing in...' : 'Sign in'}
-              </Button>
-              <Button
-                type='button'
-                variant='outline'
-                onClick={() => form.reset()}
+          <form.Field
+            name='password'
+            render={({ field, meta }) => (
+              <Field data-invalid={meta.errors.length > 0}>
+                <FieldLabel htmlFor={field.id}>Password</FieldLabel>
+                <Input
+                  {...field}
+                  type='password'
+                  autoComplete='current-password'
+                  placeholder='••••••••'
+                />
+                <FieldDescription id={meta.descriptionId}>
+                  Must be at least 8 characters.
+                </FieldDescription>
+                <FieldError id={meta.errorId} errors={meta.errors} />
+              </Field>
+            )}
+          />
+
+          <form.Field
+            name='rememberMe'
+            render={({ field: { value, onChange, ...field }, meta }) => (
+              <Field
+                orientation='horizontal'
+                data-invalid={meta.errors.length > 0}
               >
-                Reset
-              </Button>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-      </form>
-    </div>
+                <Checkbox
+                  {...field}
+                  checked={value}
+                  onCheckedChange={(checked) => onChange(checked)}
+                />
+                <FieldContent>
+                  <FieldLabel htmlFor={field.id}>Remember me</FieldLabel>
+                  <FieldDescription id={meta.descriptionId}>
+                    Keep this device signed in for 30 days.
+                  </FieldDescription>
+                  <FieldError id={meta.errorId} errors={meta.errors} />
+                </FieldContent>
+              </Field>
+            )}
+          />
+
+          {form.state.error && !form.state.error.issues && (
+            <FieldError>{form.state.error.message}</FieldError>
+          )}
+
+          <Field orientation='horizontal'>
+            <Button type='submit' className='flex-1'>
+              {form.state.isPending ? 'Signing in...' : 'Sign in'}
+            </Button>
+            <Button
+              type='button'
+              variant='outline'
+              onClick={() => form.reset()}
+            >
+              Reset
+            </Button>
+          </Field>
+        </FieldGroup>
+      </FieldSet>
+    </form>
   )
 }

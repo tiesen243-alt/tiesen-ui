@@ -3,6 +3,8 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
 import manifest from '@public/manifest.json' with { type: 'json' }
 import { GlobeIcon } from 'lucide-react'
 
+export const appName = manifest.name
+export const appDescription = manifest.description
 export const docsRoute = '/docs'
 export const gitConfig = {
   user: 'tiesen243-alt',
@@ -13,7 +15,7 @@ export const gitConfig = {
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: manifest.name,
+      title: appName,
     },
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
     links: [

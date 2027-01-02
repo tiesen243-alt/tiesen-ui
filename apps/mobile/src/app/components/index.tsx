@@ -13,6 +13,7 @@ import {
   Columns3Icon,
   CreditCardIcon,
   LayersIcon,
+  LayoutListIcon,
   MousePointerClickIcon,
   PanelBottomIcon,
   PlusIcon,
@@ -102,6 +103,12 @@ const GROUPS = [
     title: 'Inputs and selection',
     description: 'Collect values and preferences.',
     items: [
+      {
+        name: 'Fields',
+        description: 'Labels, descriptions, and error layout',
+        href: '/components/fields',
+        icon: LayoutListIcon,
+      },
       {
         name: 'Text fields',
         description: 'Single-line and multiline input',
